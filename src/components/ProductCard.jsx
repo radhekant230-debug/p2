@@ -1,15 +1,57 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Heart, Eye, ShoppingBag } from 'lucide-react'
+import { Heart, Eye, ShoppingBag, X } from 'lucide-react'
 import { formatPrice, categories } from '../data/products'
 import { useShop } from '../context/ShopContext'
 import { prefersReducedMotion } from '../lib/motionPref'
 import QuickView from './QuickView'
 
+function ImageLightbox({ src, alt, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  return (
+    <motion.div
+      className="lightbox"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      onClick={onClose}
+    >
+      <motion.button
+        className="lightbox-close"
+        aria-label="Close"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.9 }}
+        transition={{ duration: 0.25 }}
+        onClick={(e) => { e.stopPropagation(); onClose() }}
+      >
+        <X size={22} strokeWidth={1.4} />
+      </motion.button>
+      <motion.img
+        className="lightbox-image"
+        src={src}
+        alt={alt}
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.96 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        onClick={(e) => e.stopPropagation()}
+      />
+    </motion.div>
+  )
+}
+
 export default function ProductCard({ product, index = 0 }) {
   const { isWishlisted, toggleWishlist, addToCart } = useShop()
   const [quickView, setQuickView] = useState(false)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
   const wishlisted = isWishlisted(product.id)
   const categoryName = categories.find((c) => c.id === product.category)?.name
 
@@ -28,9 +70,17 @@ export default function ProductCard({ product, index = 0 }) {
         transition={{ duration: 0.8, delay: (index % 4) * 0.1, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="product-card-media">
-          <Link to={`/product/${product.slug}`} aria-label={product.name}>
+          <Link to={`/product/${product.slug}`} aria-label={product.name} className="product-card-media-link">
             <img src={product.image} alt={product.name} loading="lazy" />
           </Link>
+
+          <button
+            className="product-card-zoom"
+            aria-label="View larger image"
+            onClick={() => setLightboxOpen(true)}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3M14 8h4m-4 4v4" /></svg>
+          </button>
 
           {product.isNew && <span className="product-badge">New</span>}
           {diamondBadge && !product.isNew && (
@@ -77,6 +127,13 @@ export default function ProductCard({ product, index = 0 }) {
       </motion.article>
 
       {quickView && <QuickView product={product} onClose={() => setQuickView(false)} />}
+      {lightboxOpen && (
+        <ImageLightbox
+          src={product.image}
+          alt={product.name}
+          onClose={() => setLightboxOpen(false)}
+        />
+      )}
     </>
   )
 }

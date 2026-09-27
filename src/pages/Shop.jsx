@@ -104,7 +104,7 @@ export default function Shop() {
                   className={`filter-chip ${diamondType === 'natural' ? 'is-active' : ''}`}
                   onClick={() => setParam('diamondType', 'natural')}
                 >
-                  Natural Diamonds
+                  Imitation Jewellery
                 </button>
               </>
             )}
