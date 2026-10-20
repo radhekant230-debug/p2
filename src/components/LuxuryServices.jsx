@@ -25,7 +25,7 @@ const services = [
   {
     icon: ShieldCheck,
     title: 'Secure Checkout',
-    text: 'Protected payment and full certification for every diamond and gemstone.',
+    text: 'Protected payment and a hand finish-check on every piece before it ships.',
   },
 ]
 

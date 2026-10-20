@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { products, formatPrice, categories } from '../data/products'
 import { useShop } from '../context/ShopContext'
 
-const popularSearches = ['Diamond ring', 'Pearl earrings', 'Tennis bracelet', 'Solitaire', 'Gold cuff']
+const popularSearches = ['Kundan', 'Polki', 'Cubic zirconia', 'Pearl', 'Meena']
 
 export default function SearchOverlay() {
   const { isSearchOpen, setIsSearchOpen } = useShop()

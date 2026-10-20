@@ -9,7 +9,7 @@ const navItems = [
   { label: 'Jewellery', to: '/shop' },
   { label: 'Rings', to: '/shop?category=rings' },
   { label: 'Necklaces', to: '/shop?category=necklaces' },
-  { label: 'Earrings', to: '/shop?category=earrings' },
+  { label: 'Bangles', to: '/shop?category=bangles' },
   { label: 'Bracelets', to: '/shop?category=bracelets' },
   { label: 'Collections', to: '/collections' },
   { label: 'About', to: '/about' },

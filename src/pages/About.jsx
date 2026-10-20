@@ -11,7 +11,7 @@ const values = [
   },
   {
     title: 'Stones With a Provenance',
-    text: 'Our diamonds and coloured gemstones are sourced through certified, traceable channels, and each stone above one carat travels with its full dossier.',
+    text: 'Our stones are hand-selected cubic zirconia, kundan, polki and crystals, set into gold- and silver-plated finishes that are tested for lasting shine.',
   },
   {
     title: 'Made to Outlive Us',

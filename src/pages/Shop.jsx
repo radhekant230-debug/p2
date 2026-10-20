@@ -11,9 +11,16 @@ const sortOptions = [
   { id: 'name', label: 'A — Z' },
 ]
 
+const categoryDescriptions = {
+  necklaces: 'Necklaces and chains in gold- and silver-toned finishes.',
+  rings: 'Rings set with cubic zirconia and coloured crystals.',
+  bangles: 'Bangles in pairs and singles, from pavé to stone-set.',
+  bracelets: 'Bracelets, cuffs and kadas for every occasion.',
+  sets: 'Matching necklace and earring sets for festivals and weddings.',
+}
+
 export default function Shop() {
   const [params, setParams] = useSearchParams()
-  const diamondType = params.get('diamondType')
   const category = params.get('category')
   const collection = params.get('collection')
   const isNew = params.get('new') === '1'
@@ -28,7 +35,6 @@ export default function Shop() {
 
   const filtered = useMemo(() => {
     let list = [...products]
-    if (diamondType) list = list.filter((p) => p.diamondType === diamondType)
     if (category) list = list.filter((p) => p.category === category)
     if (collection) list = list.filter((p) => p.collection === collection)
     if (isNew) list = list.filter((p) => p.isNew)
@@ -36,128 +42,59 @@ export default function Shop() {
     if (sort === 'price-desc') list.sort((a, b) => b.price - a.price)
     if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name))
     return list
-  }, [diamondType, category, collection, isNew, sort])
+  }, [category, collection, isNew, sort])
 
   const activeCollection = collections.find((c) => c.id === collection)
   const activeCategory = categories.find((c) => c.id === category)
 
   const title = isNew
     ? 'New Arrivals'
-    : diamondType
-      ? (diamondType === 'lab-grown' ? 'Lab-Grown Diamonds' : 'Natural Diamonds')
-      : activeCollection
-        ? activeCollection.name
-        : activeCategory
-          ? activeCategory.name
-          : 'All Jewellery'
+    : activeCollection
+      ? activeCollection.name
+      : activeCategory
+        ? activeCategory.name
+        : 'Imitation Jewellery'
 
-  const showMainCategories = !diamondType
-  const showSubcategories = !!diamondType
-  const diamondTypeName = diamondType === 'lab-grown' ? 'Lab-Grown Diamonds' : 'Natural Diamonds'
+  const eyebrow = activeCollection
+    ? activeCollection.tagline
+    : 'The Imitation Jewellery Collection'
 
-  const subcategoryOptions = [
-    { id: null, name: 'All' },
-    { id: 'rings', name: 'Rings' },
-    { id: 'necklaces', name: 'Necklaces' },
-    { id: 'earrings', name: 'Earrings' },
-    { id: 'bracelets', name: 'Bracelets' },
-    { id: 'wedding', name: 'Wedding' },
-    { id: 'high-jewellery', name: 'High Jewellery' },
-  ]
-
-  const subcategoryDescriptions = {
-    rings: 'Rings crafted with premium diamond integrity.',
-    necklaces: 'Necklaces featuring exquisite diamond designs.',
-    earrings: 'Earrings showcasing timeless diamond elegance.',
-    bracelets: 'Bracelets with sophisticated diamond craftsmanship.',
-    wedding: 'Wedding collections celebrating love and commitment.',
-    'high-jewellery': 'Exceptional high jewellery pieces of rarity.',
-    null: 'All ' + (diamondType === 'lab-grown' ? 'Lab-Grown' : 'Natural') + ' diamonds.',
-  }
+  const text = activeCollection
+    ? activeCollection.description
+    : activeCategory
+      ? categoryDescriptions[activeCategory.id]
+      : 'Every piece in our imitation jewellery range, finished by hand and priced for every day.'
 
   return (
     <>
-      <PageHeader
-        eyebrow={diamondType ? (diamondType === 'lab-grown' ? 'Consciously Luxurious' : 'Naturally Exceptional') : activeCollection ? activeCollection.tagline : 'The Collection'}
-        title={title}
-        text={diamondType ? (activeCategory ? subcategoryDescriptions[activeCategory.id] : subcategoryDescriptions.null) : (activeCollection ? activeCollection.description : 'Every creation of the Maison, composed in our Paris atelier.')}
-      />
+      <PageHeader eyebrow={eyebrow} title={title} text={text} />
 
       <section className="section container shop-section">
         <div className="shop-toolbar">
           <div className="filter-chips">
-            {showMainCategories && (
-              <>
-                <button
-                  className={`filter-chip ${!diamondType ? 'is-active' : ''}`}
-                  onClick={() => setParams(new URLSearchParams(), { replace: true })}
-                >
-                  All Jewellery
-                </button>
-                <button
-                  className={`filter-chip ${diamondType === 'lab-grown' ? 'is-active' : ''}`}
-                  onClick={() => setParam('diamondType', 'lab-grown')}
-                >
-                  Lab-Grown Diamonds
-                </button>
-                <button
-                  className={`filter-chip ${diamondType === 'natural' ? 'is-active' : ''}`}
-                  onClick={() => setParam('diamondType', 'natural')}
-                >
-                  Imitation Jewellery
-                </button>
-              </>
-            )}
+            <button
+              className={`filter-chip ${!category && !isNew ? 'is-active' : ''}`}
+              onClick={() => setParams(new URLSearchParams(collection ? { collection } : {}), { replace: true })}
+            >
+              All Imitation Jewellery
+            </button>
 
-            {showSubcategories && (
-              <>
-                <button
-                  className={`filter-chip ${!category ? 'is-active' : ''}`}
-                  onClick={() => setParam('category', null)}
-                >
-                  All
-                </button>
-                {subcategoryOptions.filter(o => o.id !== null).map((c) => (
-                  <button
-                    key={c.id}
-                    className={`filter-chip ${category === c.id ? 'is-active' : ''}`}
-                    onClick={() => setParam('category', category === c.id ? null : c.id)}
-                  >
-                    {c.name}
-                  </button>
-                ))}
-              </>
-            )}
-
-            {!showMainCategories && !showSubcategories && (
+            {categories.map((c) => (
               <button
-                className={`filter-chip ${!category && !collection && !isNew ? 'is-active' : ''}`}
-                onClick={() => setParams(new URLSearchParams(), { replace: true })}
+                key={c.id}
+                className={`filter-chip ${category === c.id ? 'is-active' : ''}`}
+                onClick={() => setParam('category', category === c.id ? null : c.id)}
               >
-                All
+                {c.name}
               </button>
-            )}
+            ))}
 
-            {!showMainCategories && !showSubcategories && (
-              <>
-                {categories.map((c) => (
-                  <button
-                    key={c.id}
-                    className={`filter-chip ${category === c.id ? 'is-active' : ''}`}
-                    onClick={() => setParam('category', category === c.id ? null : c.id)}
-                  >
-                    {c.name}
-                  </button>
-                ))}
-
-                <button
-                  className={`filter-chip ${isNew ? 'is-active' : ''}`}
-                  onClick={() => setParam('new', isNew ? null : '1')}
-                >
-                  New Arrivals
-                </button>
-              </>
-            )}
+            <button
+              className={`filter-chip ${isNew ? 'is-active' : ''}`}
+              onClick={() => setParam('new', isNew ? null : '1')}
+            >
+              New Arrivals
+            </button>
           </div>
 
           <div className="shop-toolbar-right">

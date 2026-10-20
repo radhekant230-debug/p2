@@ -44,9 +44,8 @@ const accordionItems = (product) => [
     body: (
       <p>
         Set in {product.material.toLowerCase()} and finished entirely by hand in the Zeyura
-        atelier in Paris. Each piece is struck with the house hallmark and accompanied
-        by its certificate of authenticity. Our gold is responsibly sourced and our diamonds
-        certified under the Kimberley Process.
+        atelier. Each piece is plated for lasting shine, set with hand-selected stones and
+        accompanied by our care guide so it stays bright for years of wear.
       </p>
     ),
   },
