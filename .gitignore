@@ -5,3 +5,6 @@ dist/
 *.log
 _review/
 shots/
+.env.*
+!.env.example
+.netlify/

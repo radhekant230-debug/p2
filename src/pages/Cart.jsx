@@ -90,12 +90,14 @@ export default function Cart() {
               <span>Total</span>
               <span>{formatPrice(subtotal)}</span>
             </div>
-            <button className="btn btn-dark btn-block btn-margin-top">Proceed to Checkout</button>
+            <Link to="/checkout" className="btn btn-dark btn-block btn-margin-top">
+              Proceed to Checkout
+            </Link>
             <Link to="/shop" className="btn btn-underline btn-block">
               Continue Shopping
             </Link>
             <p className="cart-note">
-              This is a frontend demonstration — checkout is not connected to payments.
+              Secure payments by Razorpay — UPI, cards, net banking and wallets.
             </p>
           </aside>
         </Reveal>

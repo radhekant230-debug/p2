@@ -16,6 +16,8 @@ import Wishlist from './pages/Wishlist'
 import Cart from './pages/Cart'
 import SearchPage from './pages/SearchPage'
 import Account from './pages/Account'
+import Checkout from './pages/Checkout'
+import OrderStatus from './pages/OrderStatus'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -45,6 +47,8 @@ export default function App() {
             <Route path="/cart" element={<Cart />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/account" element={<Account />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/order/:orderId" element={<OrderStatus />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </motion.main>

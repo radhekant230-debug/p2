@@ -106,7 +106,13 @@ export default function CartDrawer() {
                     <span>{formatPrice(subtotal)}</span>
                   </div>
                   <p className="cart-note">Complimentary shipping &amp; gift wrapping included.</p>
-                  <button className="btn btn-dark btn-block">Proceed to Checkout</button>
+                  <Link
+                    to="/checkout"
+                    className="btn btn-dark btn-block"
+                    onClick={() => setIsCartOpen(false)}
+                  >
+                    Proceed to Checkout
+                  </Link>
                   <Link
                     to="/cart"
                     className="btn btn-underline btn-block"

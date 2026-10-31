@@ -1,0 +1,23 @@
+# Netlify configuration for Zeyura by Anshika
+# Build settings match the existing Vite project (npm run build -> dist).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Payment API (Netlify Functions) — must come before the SPA fallback.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+  force = true
+
+# Single-page-app fallback so deep links such as /shop or /order/... load on refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
