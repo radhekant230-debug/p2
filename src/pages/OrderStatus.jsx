@@ -76,11 +76,13 @@ export default function OrderStatus() {
     return () => clearTimeout(t)
   }, [order, justPaid, load])
 
-  // Empty the bag exactly once, and only after the server confirms payment.
+  // Empty the bag exactly once, only after the server confirms payment, and
+  // only on the device where checkout started (entries created at checkout
+  // carry createdAt) — opening a confirmation link elsewhere keeps that bag.
   useEffect(() => {
     if (order?.status !== 'paid') return
     const entry = readOrderHistory().find((o) => o.razorpayOrderId === razorpayOrderId)
-    if (entry && !entry.cartCleared) {
+    if (entry && entry.createdAt && !entry.cartCleared) {
       clearCart()
       saveOrderToHistory({ razorpayOrderId, cartCleared: true })
     }

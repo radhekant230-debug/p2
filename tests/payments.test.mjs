@@ -400,3 +400,83 @@ test('webhook handler failure -> 500 so Razorpay retries', async () => {
   const res = await webhook(paidEvent, hmac(ENV.RAZORPAY_WEBHOOK_SECRET, paidEvent), 'evt_fail', env)
   assert.equal(res.status, 500)
 })
+
+// ------------------------------------------------------------ added coverage
+
+test('verify rejects a signed payment for an order not created by this site', async () => {
+  const rzp = fakeRazorpay()
+  const { order, payment, signature } = await setupPaid(rzp)
+  rzp.orders.get(order.razorpayOrderId).notes.source = 'someone-else'
+  const res = await verify(rzp, { razorpay_order_id: order.razorpayOrderId, razorpay_payment_id: payment.id, razorpay_signature: signature, accessToken: order.accessToken })
+  assert.equal((await res.json()).code, 'PAYMENT_MISMATCH')
+})
+
+test('verify with failed payment status -> failed, never paid', async () => {
+  const rzp = fakeRazorpay()
+  const { order, payment, signature } = await setupPaid(rzp, { status: 'failed' })
+  const data = await (await verify(rzp, { razorpay_order_id: order.razorpayOrderId, razorpay_payment_id: payment.id, razorpay_signature: signature, accessToken: order.accessToken })).json()
+  assert.equal(data.status, 'failed')
+})
+
+test('verify with missing credentials -> 503 not configured, never paid', async () => {
+  const res = await handleVerifyPayment(post('/api/verify-payment', { razorpay_order_id: 'order_abcdef', razorpay_payment_id: 'pay_abcdef', razorpay_signature: 'a'.repeat(64) }), { env: {} })
+  assert.equal(res.status, 503)
+  assert.equal((await res.json()).code, 'PAYMENTS_NOT_CONFIGURED')
+})
+
+test('order status with missing credentials -> 503 not configured', async () => {
+  const res = await handleOrderStatus(new Request('https://x/api/order-status?id=order_abcdef&token=x'), { env: {} })
+  assert.equal((await res.json()).code, 'PAYMENTS_NOT_CONFIGURED')
+})
+
+test('payment.failed and unknown webhook events are accepted (200) without side effects', async () => {
+  for (const [id, evt] of [['evt_f', 'payment.failed'], ['evt_u', 'account.updated']]) {
+    let calls = 0
+    const body = JSON.stringify({ event: evt, payload: { payment: { entity: { id: 'pay_x1', order_id: 'order_x1', status: 'failed', amount: 100 } } } })
+    const env = { ...ENV, __onEvent: async () => calls++ }
+    const res = await webhook(body, hmac(ENV.RAZORPAY_WEBHOOK_SECRET, body), id, env)
+    assert.equal(res.status, 200)
+    assert.equal(calls, 1)
+  }
+})
+
+test('webhook signed with the API key secret (wrong secret) is rejected', async () => {
+  assert.equal((await webhook(paidEvent, hmac(ENV.RAZORPAY_KEY_SECRET, paidEvent), 'evt_wrong')).status, 400)
+})
+
+test('API responses never contain the key secret or webhook secret', async () => {
+  const rzp = fakeRazorpay()
+  const { order, payment, signature } = await setupPaid(rzp)
+  const bodies = [
+    JSON.stringify(order),
+    await (await verify(rzp, { razorpay_order_id: order.razorpayOrderId, razorpay_payment_id: payment.id, razorpay_signature: signature, accessToken: order.accessToken })).text(),
+    await (await status(rzp, order.razorpayOrderId, order.accessToken)).text(),
+    await handleHealth(new Request('https://x/'), { env: ENV }).text(),
+  ]
+  for (const b of bodies) {
+    assert.ok(!b.includes(ENV.RAZORPAY_KEY_SECRET))
+    assert.ok(!b.includes(ENV.RAZORPAY_WEBHOOK_SECRET))
+  }
+})
+
+test('frontend source never references server secrets or server env', async () => {
+  const { readdir, readFile } = await import('node:fs/promises')
+  const path = await import('node:path')
+  const { fileURLToPath } = await import('node:url')
+  const root = fileURLToPath(new URL('../src/', import.meta.url))
+  const files = []
+  const walk = async (dir) => {
+    for (const e of await readdir(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name)
+      if (e.isDirectory()) await walk(p)
+      else if (/\.(jsx?|mjs|css|html)$/.test(e.name)) files.push(p)
+    }
+  }
+  await walk(root)
+  assert.ok(files.length > 10)
+  for (const f of files) {
+    const src = await readFile(f, 'utf8')
+    assert.ok(!/KEY_SECRET|WEBHOOK_SECRET|process\.env|VITE_RAZORPAY/.test(src), `secret/env reference in ${f}`)
+    assert.ok(!/rzp_(test|live)_[A-Za-z0-9]{6,}/.test(src), `hard-coded Razorpay key in ${f}`)
+  }
+})
