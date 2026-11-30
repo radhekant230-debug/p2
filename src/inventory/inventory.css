@@ -1,0 +1,655 @@
+/* ==========================================================================
+   Zeyura Inventory & Barcode Module — 100% Scoped CSS (.zinv-root)
+   Never modifies or leaks into existing storefront styles.
+   ========================================================================== */
+
+.zinv-root {
+  --zinv-bg: #f8f7f4;
+  --zinv-surface: #ffffff;
+  --zinv-surface-alt: #f3f0ea;
+  --zinv-ink: #111111;
+  --zinv-muted: #6f6f6f;
+  --zinv-gold: #b89b5e;
+  --zinv-gold-dark: #937841;
+  --zinv-gold-soft: rgba(184, 155, 94, 0.14);
+  --zinv-line: #e4dfd5;
+  --zinv-green: #1e6b45;
+  --zinv-green-bg: #ebf6ef;
+  --zinv-amber: #9a5b13;
+  --zinv-amber-bg: #fdf3e6;
+  --zinv-red: #a32626;
+  --zinv-red-bg: #fbeaea;
+  --zinv-slate: #475569;
+  --zinv-slate-bg: #f1f5f9;
+  --zinv-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  padding-top: calc(var(--header-h, 158px) + 20px);
+  padding-bottom: 72px;
+  min-height: 100vh;
+  background: var(--zinv-bg);
+  color: var(--zinv-ink);
+  font-family: var(--sans, 'Jost', sans-serif);
+}
+
+.zinv-container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header & Tabs */
+.zinv-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--zinv-line);
+  margin-bottom: 24px;
+}
+
+.zinv-kicker {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--zinv-gold-dark);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.zinv-title {
+  font-family: var(--serif, 'Cormorant Garamond', serif);
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--zinv-ink);
+}
+
+.zinv-subtitle {
+  font-size: 14px;
+  color: var(--zinv-muted);
+  margin-top: 4px;
+}
+
+.zinv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--zinv-surface);
+  padding: 6px;
+  border: 1px solid var(--zinv-line);
+  border-radius: 10px;
+}
+
+.zinv-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--zinv-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zinv-tab:hover {
+  color: var(--zinv-ink);
+  background: var(--zinv-surface-alt);
+}
+
+.zinv-tab.is-active {
+  background: var(--zinv-ink);
+  color: #ffffff;
+}
+
+.zinv-tab-badge {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(184, 155, 94, 0.22);
+  color: var(--zinv-gold-dark);
+}
+
+.zinv-tab.is-active .zinv-tab-badge {
+  background: var(--zinv-gold);
+  color: #111111;
+}
+
+/* Cards & Grids */
+.zinv-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.zinv-kpi-card {
+  background: var(--zinv-surface);
+  border: 1px solid var(--zinv-line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.zinv-kpi-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--zinv-muted);
+}
+
+.zinv-kpi-value {
+  font-family: var(--serif, 'Cormorant Garamond', serif);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: 4px;
+}
+
+.zinv-kpi-sub {
+  font-size: 12px;
+  color: var(--zinv-muted);
+  margin-top: 2px;
+}
+
+.zinv-panel {
+  background: var(--zinv-surface);
+  border: 1px solid var(--zinv-line);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.zinv-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.zinv-panel-title {
+  font-family: var(--serif, 'Cormorant Garamond', serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* Controls & Buttons */
+.zinv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.zinv-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+
+.zinv-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--zinv-muted);
+  pointer-events: none;
+}
+
+.zinv-input,
+.zinv-select,
+.zinv-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--zinv-line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--zinv-ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  transition: border-color 0.15s ease;
+}
+
+.zinv-search-wrap .zinv-input {
+  padding-left: 36px;
+}
+
+.zinv-input:focus,
+.zinv-select:focus,
+.zinv-textarea:focus {
+  outline: none;
+  border-color: var(--zinv-gold);
+}
+
+.zinv-select-inline {
+  width: auto;
+  min-width: 135px;
+}
+
+.zinv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.zinv-btn-primary {
+  background: var(--zinv-ink);
+  color: #ffffff;
+}
+
+.zinv-btn-primary:hover {
+  background: #2b2b2b;
+}
+
+.zinv-btn-gold {
+  background: var(--zinv-gold);
+  color: #111111;
+}
+
+.zinv-btn-gold:hover {
+  background: #a88b4f;
+}
+
+.zinv-btn-outline {
+  background: #ffffff;
+  color: var(--zinv-ink);
+  border-color: var(--zinv-line);
+}
+
+.zinv-btn-outline:hover {
+  border-color: var(--zinv-ink);
+  background: var(--zinv-surface-alt);
+}
+
+.zinv-btn-danger {
+  background: var(--zinv-red-bg);
+  color: var(--zinv-red);
+  border-color: #f3c8c8;
+}
+
+.zinv-btn-danger:hover {
+  background: #f6dada;
+}
+
+.zinv-btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.zinv-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Table */
+.zinv-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--zinv-line);
+  border-radius: 10px;
+}
+
+.zinv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.zinv-table th {
+  background: var(--zinv-surface-alt);
+  padding: 11px 13px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--zinv-muted);
+  border-bottom: 1px solid var(--zinv-line);
+  white-space: nowrap;
+}
+
+.zinv-table td {
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--zinv-line);
+  vertical-align: middle;
+}
+
+.zinv-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.zinv-table tbody tr:hover {
+  background: #faf9f6;
+}
+
+.zinv-mono {
+  font-family: var(--zinv-mono);
+  font-size: 12.5px;
+}
+
+/* Status Pills */
+.zinv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.zinv-pill-instock {
+  background: var(--zinv-green-bg);
+  color: var(--zinv-green);
+}
+
+.zinv-pill-sold {
+  background: var(--zinv-slate-bg);
+  color: var(--zinv-slate);
+}
+
+.zinv-pill-memo {
+  background: var(--zinv-amber-bg);
+  color: var(--zinv-amber);
+}
+
+.zinv-pill-danger {
+  background: var(--zinv-red-bg);
+  color: var(--zinv-red);
+}
+
+/* Modal */
+.zinv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.55);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.zinv-modal {
+  background: #ffffff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+  padding: 24px;
+}
+
+.zinv-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--zinv-line);
+}
+
+.zinv-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.zinv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.zinv-field-full {
+  grid-column: 1 / -1;
+}
+
+.zinv-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--zinv-muted);
+}
+
+.zinv-error {
+  background: var(--zinv-red-bg);
+  color: var(--zinv-red);
+  border: 1px solid #f2c3c3;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.zinv-notice {
+  background: var(--zinv-gold-soft);
+  color: #5c4920;
+  border: 1px solid rgba(184, 155, 94, 0.45);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+/* Jewellery Tag Cards */
+.zinv-tag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 16px;
+}
+
+.zinv-tag-card {
+  border: 1px dashed #bfb6a4;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.zinv-tag-card.is-compact {
+  padding: 7px 9px;
+  gap: 4px;
+}
+
+.zinv-tag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zinv-gold-dark);
+  border-bottom: 1px solid #ece7dd;
+  padding-bottom: 3px;
+}
+
+.zinv-tag-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.zinv-tag-sku {
+  font-family: var(--zinv-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.zinv-tag-codes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+/* Split Layouts (POS & Audit) */
+.zinv-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .zinv-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.zinv-camera-box {
+  position: relative;
+  background: #111111;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+  aspect-ratio: 16 / 9;
+  max-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zinv-camera-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zinv-camera-reticle {
+  position: absolute;
+  width: 68%;
+  height: 48%;
+  border: 2px solid var(--zinv-gold);
+  border-radius: 8px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+}
+
+/* Alert Cards */
+.zinv-alert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.zinv-alert-card {
+  border: 1px solid var(--zinv-line);
+  border-radius: 10px;
+  padding: 13px 15px;
+  background: #ffffff;
+}
+
+.zinv-alert-card.is-low {
+  border-color: #f0b8b8;
+  background: #fff8f8;
+}
+
+/* Print Rules — Isolated to Jewellery Tags or Invoice */
+@media print {
+  body.zinv-printing-tags header,
+  body.zinv-printing-tags footer,
+  body.zinv-printing-tags .zinv-no-print {
+    display: none !important;
+  }
+
+  body.zinv-printing-tags .zinv-root {
+    padding: 0 !important;
+    background: #ffffff !important;
+    min-height: auto !important;
+  }
+
+  body.zinv-printing-tags .zinv-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  body.zinv-printing-tags .zinv-panel {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.zinv-printing-tags .zinv-tag-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+}
+
+/* Admin Login Gate */
+.zinv-login-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 62vh;
+  padding: 24px 0;
+}
+
+.zinv-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--zinv-surface);
+  border: 1px solid var(--zinv-line);
+  border-top: 3px solid var(--zinv-gold);
+  border-radius: 14px;
+  padding: 32px 30px;
+  box-shadow: 0 20px 55px rgba(17, 17, 17, 0.07);
+}
+
+.zinv-login-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--zinv-gold-soft);
+  color: var(--zinv-gold-dark);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.zinv-login-card .zinv-login-badge {
+  display: flex;
+}
+
+.zinv-login-hint {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--zinv-line);
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--zinv-muted);
+}

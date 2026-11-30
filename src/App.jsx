@@ -19,6 +19,9 @@ import Account from './pages/Account'
 import Checkout from './pages/Checkout'
 import OrderStatus from './pages/OrderStatus'
 import NotFound from './pages/NotFound'
+import InventoryModule from './inventory/InventoryModule'
+import AdminLogin from './inventory/components/AdminLogin'
+import ProtectedRoute from './inventory/components/ProtectedRoute'
 
 export default function App() {
   const location = useLocation()
@@ -49,6 +52,15 @@ export default function App() {
             <Route path="/account" element={<Account />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/order/:orderId" element={<OrderStatus />} />
+            <Route path="/zeyura-admin-login" element={<AdminLogin />} />
+            <Route
+              path="/zeyura-admin-portal/*"
+              element={
+                <ProtectedRoute>
+                  <InventoryModule />
+                </ProtectedRoute>
+              }
+            />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </motion.main>
