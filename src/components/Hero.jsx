@@ -38,7 +38,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4, ease }}
         >
-          Zeyura by Anshika — Paris
+          Zeyura by Anshika
         </motion.p>
         <motion.h1
           className="hero-title"

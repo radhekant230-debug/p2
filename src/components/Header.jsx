@@ -38,10 +38,6 @@ export default function Header() {
   return (
     <>
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="announcement-bar">
-          <span>Complimentary shipping &amp; signature gift wrapping on every order</span>
-        </div>
-
         <div className="header-main container">
           <div className="header-side header-left">
             <button

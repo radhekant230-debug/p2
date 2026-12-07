@@ -55,8 +55,8 @@ export default function LaunchingSoonModal() {
             />
 
             <img
-              src="/images/launching-soon-cream.jpg"
-              alt="Get Ready — Launching Soon. Stay Tuned!"
+              src="/images/launching-soon-zeyura.jpg"
+              alt="Zeyura by Anshika — Get Ready, Launching Soon. Stay Tuned!"
               className="zlsm-image"
             />
           </motion.div>
