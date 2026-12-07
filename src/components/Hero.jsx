@@ -56,7 +56,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.8, ease }}
         >
-          Exceptional jewellery designed to become part of your story.
+          Curated jewellery, accessories &amp; everyday electronics designed to elevate your lifestyle.
         </motion.p>
         <motion.div
           className="hero-actions"

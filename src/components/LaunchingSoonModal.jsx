@@ -55,7 +55,7 @@ export default function LaunchingSoonModal() {
             />
 
             <img
-              src="/images/launching-soon-zeyura.jpg"
+              src="/images/launching-soon-clean.jpg"
               alt="Zeyura by Anshika — Get Ready, Launching Soon. Stay Tuned!"
               className="zlsm-image"
             />

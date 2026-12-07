@@ -38,11 +38,11 @@ export default function Home() {
       <EditorialSection
         image="/images/editorial-craft.png"
         alt="A master jeweller setting a diamond in the Maison atelier"
-        eyebrow="Savoir-Faire"
-        title="Crafted for Generations"
-        text="Every Zeyura creation passes through the hands of eleven artisans in our Paris atelier. Stones are chosen one by one, settings raised by hand, surfaces polished over three unhurried days — so that what begins as metal and mineral becomes an heirloom."
-        ctaLabel="Explore the Atelier"
-        ctaTo="/about"
+        eyebrow="CURATED FOR YOUR LIFESTYLE"
+        title="Style, Craft & Innovation"
+        text="At Zeyura by Anshika, we bring together timeless elegance and everyday utility under one roof. From intricately crafted fine and imitation jewellery to chic fashion accessories and smart modern electronics — every piece is handpicked for quality, design, and effortless sophistication."
+        ctaLabel="EXPLORE ALL COLLECTIONS"
+        ctaTo="/collections"
       />
 
       {/* Featured products */}
