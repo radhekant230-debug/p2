@@ -22,6 +22,7 @@ import NotFound from './pages/NotFound'
 import InventoryModule from './inventory/InventoryModule'
 import AdminLogin from './inventory/components/AdminLogin'
 import ProtectedRoute from './inventory/components/ProtectedRoute'
+import LaunchingSoonModal from './components/LaunchingSoonModal'
 
 export default function App() {
   const location = useLocation()
@@ -69,6 +70,7 @@ export default function App() {
       <Footer />
       <SearchOverlay />
       <CartDrawer />
+      <LaunchingSoonModal />
     </>
   )
 }

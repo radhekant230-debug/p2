@@ -67,6 +67,64 @@ export default function Checkout() {
     if (fieldErrors[name]) setFieldErrors((errs) => ({ ...errs, [name]: undefined }))
   }
 
+  const orderViaWhatsApp = () => {
+    if (busy) return
+    setMessage(null)
+
+    const requiredFields = [
+      ['name', 'Full name is required.'],
+      ['phone', 'Mobile number is required.'],
+      ['address', 'Address is required.'],
+      ['city', 'City is required.'],
+      ['state', 'State is required.'],
+      ['pincode', 'PIN code is required.'],
+    ]
+
+    const errors = {}
+    for (const [key, errMsg] of requiredFields) {
+      if (!String(form[key] || '').trim()) {
+        errors[key] = errMsg
+      }
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors)
+      setMessage({
+        tone: 'error',
+        text: 'Please complete your required delivery details before ordering via WhatsApp.',
+      })
+      return
+    }
+
+    setFieldErrors({})
+
+    const orderLines = cartLines
+      .map(
+        (line) =>
+          `- ${line.product.name}${line.size ? ` (Size ${line.size})` : ''} x ${line.qty} — ${formatPrice(
+            line.product.price * line.qty
+          )}`
+      )
+      .join('\n')
+
+    const text = [
+      '*New Order Request — Zeyura by Anshika*',
+      '',
+      '*Customer Details:*',
+      `- Name: ${form.name.trim()}`,
+      `- Email: ${form.email.trim() || 'Not provided'}`,
+      `- Mobile: ${form.phone.trim()}`,
+      `- Address: ${form.address.trim()}, ${form.city.trim()}, ${form.state.trim()} - ${form.pincode.trim()}`,
+      '',
+      '*Order Summary:*',
+      orderLines,
+      `*Total Amount:* ${formatPrice(subtotal)}`,
+    ].join('\n')
+
+    const url = `https://wa.me/916204208196?text=${encodeURIComponent(text)}`
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
+
   const pay = async (e) => {
     e.preventDefault()
     if (busy) return
@@ -178,6 +236,34 @@ export default function Checkout() {
 
             <button type="submit" className="btn btn-dark btn-block" disabled={busy} aria-busy={busy}>
               {busy ? busyLabels[phase] : `Pay ${formatPrice(subtotal)} Securely`}
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline btn-block"
+              disabled={busy}
+              onClick={orderViaWhatsApp}
+              style={{
+                marginTop: '12px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+              }}
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              Order via WhatsApp
             </button>
             <p className="cart-note checkout-secure">
               <Lock size={12} strokeWidth={1.4} aria-hidden="true" /> Payments are processed securely by Razorpay —
