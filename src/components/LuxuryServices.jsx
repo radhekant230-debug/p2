@@ -19,8 +19,8 @@ const services = [
   },
   {
     icon: Sparkles,
-    title: 'Jewellery Care',
-    text: 'Complimentary cleaning, polishing and re-rhodium for the lifetime of every piece.',
+    title: 'Anti-Tarnish & Care',
+    text: 'Skin-safe, tarnish-resistant plating with a protective storage pouch and care guide on every order.',
   },
   {
     icon: ShieldCheck,

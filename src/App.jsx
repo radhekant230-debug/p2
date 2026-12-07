@@ -19,6 +19,15 @@ import Account from './pages/Account'
 import Checkout from './pages/Checkout'
 import OrderStatus from './pages/OrderStatus'
 import NotFound from './pages/NotFound'
+import {
+  CookiePolicy,
+  FaqPage,
+  JewelleryCareGuide,
+  PrivacyPolicy,
+  ReturnsExchangePolicy,
+  ShippingPolicy,
+  TermsConditions,
+} from './pages/PolicyPages'
 import InventoryModule from './inventory/InventoryModule'
 import AdminLogin from './inventory/components/AdminLogin'
 import ProtectedRoute from './inventory/components/ProtectedRoute'
@@ -47,6 +56,13 @@ export default function App() {
             <Route path="/product/:slug" element={<ProductDetails />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/shipping" element={<ShippingPolicy />} />
+            <Route path="/returns-exchange" element={<ReturnsExchangePolicy />} />
+            <Route path="/jewellery-care" element={<JewelleryCareGuide />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsConditions />} />
+            <Route path="/cookie-policy" element={<CookiePolicy />} />
             <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/search" element={<SearchPage />} />

@@ -5,7 +5,7 @@ import Reveal from '../components/Reveal'
 
 export default function Contact() {
   const [sent, setSent] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', subject: 'General enquiry', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', orderId: '', message: '' })
 
   const submit = (e) => {
     e.preventDefault()
@@ -15,24 +15,24 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        eyebrow="Client Services"
-        title="Contact the Maison"
-        text="Our client advisors respond within one business day, in French and English."
+        eyebrow="Customer Care"
+        title="Contact Us"
+        text="Our customer support team responds within one business day via email or WhatsApp."
       />
 
       <section className="section container contact-layout">
         <Reveal>
           <div className="contact-info">
-            <h2 className="contact-heading">By Appointment</h2>
+            <h2 className="contact-heading">Customer Support</h2>
 
             <div className="contact-item">
               <MapPin size={19} strokeWidth={1.2} />
               <div>
-                <h3>Flagship Boutique</h3>
+                <h3>Online Boutique</h3>
                 <p>
-                  14 Rue de la Paix
+                  Zeyura by Anshika
                   <br />
-                  75002 Paris, France
+                  Pan-India Dispatch &amp; Customer Care
                 </p>
               </div>
             </div>
@@ -40,38 +40,52 @@ export default function Contact() {
             <div className="contact-item">
               <Phone size={19} strokeWidth={1.2} />
               <div>
-                <h3>Telephone</h3>
-                <p>+33 1 42 00 00 00</p>
+                <h3>WhatsApp Support</h3>
+                <p>
+                  <a
+                    href="https://wa.me/916204208196"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline"
+                  >
+                    +91 62042 08196
+                  </a>{' '}
+                  (WhatsApp chat &amp; order assistance)
+                </p>
               </div>
             </div>
 
             <div className="contact-item">
               <Mail size={19} strokeWidth={1.2} />
               <div>
-                <h3>Email</h3>
-                <p>clients@zeyura.example</p>
+                <h3>Support Email</h3>
+                <p>
+                  <a href="mailto:Infoanshikasnehal@gmail.com" className="link-underline">
+                    Infoanshikasnehal@gmail.com
+                  </a>
+                </p>
               </div>
             </div>
 
             <div className="contact-item">
               <Clock size={19} strokeWidth={1.2} />
               <div>
-                <h3>Opening Hours</h3>
+                <h3>Support Hours</h3>
                 <p>
-                  Monday — Saturday, 10h — 19h
+                  Monday — Saturday, 10:00 AM — 6:00 PM IST
                   <br />
-                  Private viewings by appointment
+                  Closed on Sundays &amp; public holidays
                 </p>
               </div>
             </div>
 
             <div className="contact-care">
-              <h3>Care &amp; Services</h3>
+              <h3>Quick Assistance</h3>
               <ul>
-                <li>Shipping — complimentary insured delivery worldwide</li>
-                <li>Returns — accepted within 30 days, unworn</li>
-                <li>Jewellery care — lifetime cleaning &amp; polishing</li>
-                <li>FAQ — sizing guides, certification, engraving</li>
+                <li>Shipping — free delivery across India on orders above ₹999</li>
+                <li>Returns &amp; Exchange — 7-day support with parcel unboxing video</li>
+                <li>Anti-tarnish care — protective pouch &amp; care guide included</li>
+                <li>Order tracking — SMS &amp; email updates sent upon dispatch</li>
               </ul>
             </div>
           </div>
@@ -82,18 +96,25 @@ export default function Contact() {
             {sent ? (
               <div className="contact-sent">
                 <span className="section-eyebrow">Thank you</span>
-                <h2 className="section-title">Your message has been received</h2>
+                <h2 className="section-title">Your inquiry has been received</h2>
                 <p>
-                  A client advisor of the Maison will respond to you shortly. This is a
-                  demonstration form — no message was actually sent.
+                  Our support team will get back to you within one business day at{' '}
+                  <strong>{form.email}</strong>. For urgent order queries, message us on WhatsApp at
+                  +91 62042 08196.
                 </p>
-                <button className="btn btn-outline btn-margin-top" onClick={() => setSent(false)}>
-                  Write Another Message
+                <button
+                  className="btn btn-outline btn-margin-top"
+                  onClick={() => {
+                    setSent(false)
+                    setForm({ name: '', email: '', orderId: '', message: '' })
+                  }}
+                >
+                  Send Another Inquiry
                 </button>
               </div>
             ) : (
               <form className="contact-form" onSubmit={submit}>
-                <h2 className="contact-heading">Write to Us</h2>
+                <h2 className="contact-heading">Send an Inquiry</h2>
 
                 <div className="form-row">
                   <label className="form-field">
@@ -103,7 +124,7 @@ export default function Contact() {
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      placeholder="Your name"
+                      placeholder="Your full name"
                     />
                   </label>
                   <label className="form-field">
@@ -119,17 +140,13 @@ export default function Contact() {
                 </div>
 
                 <label className="form-field">
-                  <span>Subject</span>
-                  <select
-                    value={form.subject}
-                    onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                  >
-                    <option>General enquiry</option>
-                    <option>Private consultation</option>
-                    <option>Bridal appointment</option>
-                    <option>Order follow-up</option>
-                    <option>Jewellery care</option>
-                  </select>
+                  <span>Order ID (Optional)</span>
+                  <input
+                    type="text"
+                    value={form.orderId}
+                    onChange={(e) => setForm({ ...form, orderId: e.target.value })}
+                    placeholder="e.g., ZY-1024"
+                  />
                 </label>
 
                 <label className="form-field">
@@ -139,7 +156,7 @@ export default function Contact() {
                     rows={6}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="How may the Maison assist you?"
+                    placeholder="Tell us how we can help with your order, sizing, or jewellery care…"
                   />
                 </label>
 

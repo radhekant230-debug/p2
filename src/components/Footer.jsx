@@ -6,27 +6,18 @@ const columns = [
     title: 'Customer Care',
     links: [
       { label: 'Contact Us', to: '/contact' },
-      { label: 'Shipping', to: '/contact' },
-      { label: 'Returns', to: '/contact' },
-      { label: 'Jewellery Care', to: '/contact' },
-      { label: 'FAQ', to: '/contact' },
-    ],
-  },
-  {
-    title: 'The Maison',
-    links: [
-      { label: 'About Us', to: '/about' },
-      { label: 'Craftsmanship', to: '/about' },
-      { label: 'Collections', to: '/collections' },
-      { label: 'Careers', to: '/about' },
+      { label: 'Shipping', to: '/shipping' },
+      { label: 'Returns & Exchange', to: '/returns-exchange' },
+      { label: 'Jewellery Care', to: '/jewellery-care' },
+      { label: 'FAQ', to: '/faq' },
     ],
   },
   {
     title: 'Legal',
     links: [
-      { label: 'Privacy', to: '/about' },
-      { label: 'Terms', to: '/about' },
-      { label: 'Cookie Policy', to: '/about' },
+      { label: 'Privacy', to: '/privacy' },
+      { label: 'Terms', to: '/terms' },
+      { label: 'Cookie Policy', to: '/cookie-policy' },
     ],
   },
 ]
@@ -40,8 +31,8 @@ export default function Footer() {
             <span className="brand-name">ZEYURA</span>
             <span className="brand-sub">BY ANSHIKA</span>
             <p className="footer-brand-text">
-              Fine jewellery composed in our Paris atelier since 1987. Crafted for
-              generations, worn for a lifetime.
+              Curated fine &amp; imitation jewellery, everyday accessories, and modern
+              electronics — handpicked for effortless style and utility.
             </p>
             <div className="footer-social">
               <a href="#" aria-label="Instagram">
@@ -76,7 +67,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Zeyura by Anshika. All rights reserved.</span>
           <span className="footer-bottom-note">
-            An original fictional brand created for demonstration purposes.
+            Fine &amp; Imitation Jewellery · Accessories · Modern Electronics
           </span>
         </div>
       </div>

@@ -24,7 +24,7 @@ export default function Home() {
             <span className="section-eyebrow">Curated Worlds</span>
             <h2 className="section-title">Featured Collections</h2>
             <p className="section-intro">
-              Four universes of the Maison, each with its own language of light.
+              Four signature edits — from anti-tarnish daily wear to festive Kundan and AD sets.
             </p>
           </div>
         </Reveal>
@@ -65,10 +65,10 @@ export default function Home() {
 
       <EditorialSection
         image="/images/editorial-muse.png"
-        alt="Model wearing a diamond pendant and gold drop earring"
+        alt="Model wearing an American Diamond pendant and gold-plated drop earring"
         eyebrow="The New Season"
-        title="A Legacy of Light"
-        text="Jewellery is memory made visible. Our new season pieces are designed to be layered, worn and lived in — quiet companions to the moments you will retell for years."
+        title="Effortless Sparkle, Every Day"
+        text="Fashion jewellery is made to be layered, styled, and enjoyed without worry. Our new season pieces pair lightweight anti-tarnish finishes with brilliant AD and crystal detailing."
         ctaLabel="Shop New Arrivals"
         ctaTo="/shop?new=1"
         align="right"

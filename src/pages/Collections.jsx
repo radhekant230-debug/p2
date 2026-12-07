@@ -10,7 +10,7 @@ export default function Collections() {
       <PageHeader
         eyebrow="Curated Worlds"
         title="Collections"
-        text="Four universes, one language of light. Each collection gathers the creations of the Maison around a singular idea of beauty."
+        text="Four signature edits — from anti-tarnish everyday wear and minimal AD rings to festive Kundan and statement bridal sets."
       />
 
       <section className="section container collections-page">

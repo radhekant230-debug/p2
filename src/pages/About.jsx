@@ -6,16 +6,16 @@ import Newsletter from '../components/Newsletter'
 
 const values = [
   {
-    title: 'The Hand Before the Tool',
-    text: 'Every setting is raised by hand under a binocular loupe. Machines assist; they never decide. A single ring may pass eleven pairs of hands before it leaves the atelier.',
+    title: 'Thoughtful Curation',
+    text: 'Every piece is handpicked for finish, comfort, and everyday wearability — from delicate anti-tarnish hoops to statement festive Kundan and American Diamond sets.',
   },
   {
-    title: 'Stones With a Provenance',
-    text: 'Our stones are hand-selected cubic zirconia, kundan, polki and crystals, set into gold- and silver-plated finishes that are tested for lasting shine.',
+    title: 'Skin-Safe Plating & Stones',
+    text: 'Our jewellery features cubic zirconia (AD), Kundan, Polki, and faux pearls set in 18K gold-plated, rose-gold, and rhodium finishes tested for lasting shine.',
   },
   {
-    title: 'Made to Outlive Us',
-    text: 'We design for the next generation. Every Zeyura piece can be cleaned, re-tipped, re-strung and restored in our atelier for as long as it is worn.',
+    title: 'Jewellery & Modern Lifestyle',
+    text: 'Alongside fashion and imitation jewellery, Zeyura by Anshika brings together chic everyday accessories and modern electronics designed for effortless living.',
   },
 ]
 
@@ -23,17 +23,17 @@ export default function About() {
   return (
     <>
       <PageHeader
-        eyebrow="The Maison"
-        title="A House of Quiet Light"
-        text="Founded in Paris in 1987, Zeyura by Anshika is an independent jewellery house devoted to one pursuit: jewellery that outlives fashion."
+        eyebrow="Our Story"
+        title="Effortless Elegance, Every Day"
+        text="Zeyura by Anshika is a modern lifestyle boutique bringing together anti-tarnish imitation jewellery, festive Kundan & AD sets, everyday accessories, and smart electronics."
       />
 
       <EditorialSection
         image="/images/editorial-craft.png"
-        alt="A master jeweller at work in the Zeyura atelier"
-        eyebrow="Since 1987"
-        title="From a Single Workbench in Paris"
-        text="What began as one goldsmith's bench in the first arrondissement is today a maison of forty artisans — yet the rule of the house has never changed: nothing leaves the atelier that we would not keep ourselves. Our pieces are composed slowly, in small series, and signed discreetly on the inside, where only the wearer knows."
+        alt="Crafted imitation jewellery and gemstone setting"
+        eyebrow="The Brand"
+        title="Luxury Aesthetics, Accessible Craft"
+        text="We believe refined style shouldn't be locked away in a safe. Each Zeyura piece is crafted with high-grade alloy bases, tarnish-resistant 18K gold and rhodium plating, and precision-cut American Diamonds — giving you fine-jewellery brilliance for both daily wear and grand celebrations."
         ctaLabel="Explore Collections"
         ctaTo="/collections"
       />
@@ -61,8 +61,8 @@ export default function About() {
       <section className="quote-band">
         <Reveal className="container">
           <blockquote>
-            “Jewellery is the only art we wear. It should be worthy of the skin it touches and
-            the years it will remember.”
+            “Great style should feel effortless every day — combining timeless jewellery craft
+            with modern accessories you can wear and enjoy without worry.”
           </blockquote>
           <cite>— Anshika, Founder &amp; Creative Director</cite>
         </Reveal>
@@ -70,23 +70,23 @@ export default function About() {
 
       <EditorialSection
         image="/images/editorial-muse.png"
-        alt="Model wearing Zeyura jewellery"
-        eyebrow="Craftsmanship"
-        title="One Hundred and Eighty-Two Hours"
-        text="A rivière necklace of the Maison demands up to 182 hours: the selection of eighty matched stones, the piercing of each collet, the setting, the polishing, the final inspection beneath five different lights. Patience is our most expensive material — and the only one you can truly see."
-        ctaLabel="Meet the Client Advisors"
+        alt="Model wearing Zeyura imitation jewellery"
+        eyebrow="Quality Check"
+        title="Precision Plating & Stone Setting"
+        text="Before any necklace, bangle, ring, or accessory reaches you, it undergoes a multi-step finish inspection — checking clasp security, stone alignment, smooth edges, and uniform 18K gold or rhodium plating so every piece feels lightweight and comfortable all day."
+        ctaLabel="Contact Our Team"
         ctaTo="/contact"
         align="right"
       />
 
       <section className="section container careers-band">
         <Reveal className="section-heading center">
-          <span className="section-eyebrow">Careers</span>
-          <h2 className="section-title">Join the Atelier</h2>
+          <span className="section-eyebrow">Direct Assistance</span>
+          <h2 className="section-title">Styled &amp; Assisted Personal Shopping</h2>
           <p className="section-intro">
-            We are always looking for exceptional hands. Write to us at{' '}
+            Need help choosing a festive set, sizing, or placing a bulk order?{' '}
             <Link to="/contact" className="link-underline">
-              careers@zeyura.example
+              Connect with our team
             </Link>
             .
           </p>
