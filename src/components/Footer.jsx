@@ -35,17 +35,21 @@ export default function Footer() {
               electronics — handpicked for effortless style and utility.
             </p>
             <div className="footer-social">
-              <a href="#" aria-label="Instagram">
+              <a
+                href="https://www.instagram.com/zeyurabyanshika/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
                 <Instagram size={18} strokeWidth={1.2} />
               </a>
-              <a href="#" aria-label="Facebook">
+              <a
+                href="https://www.facebook.com/pankhbyrj/reels/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
                 <Facebook size={18} strokeWidth={1.2} />
-              </a>
-              <a href="#" aria-label="Pinterest">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M8 21c1-3 1.5-5.5 2-8m0 0c-.5-2.5.5-5 3-5s3.5 2 3 4.5c-.4 2-1.7 3.5-3.2 3.5-1 0-1.8-.6-2-1.5" />
-                </svg>
               </a>
             </div>
           </div>

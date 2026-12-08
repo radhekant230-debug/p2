@@ -28,11 +28,11 @@ export default function Contact() {
             <div className="contact-item">
               <MapPin size={19} strokeWidth={1.2} />
               <div>
-                <h3>Online Boutique</h3>
+                <h3>Boutique Location</h3>
                 <p>
-                  Zeyura by Anshika
+                  Pankh by Rashmi Jaiswal
                   <br />
-                  Pan-India Dispatch &amp; Customer Care
+                  Opposite Uma Shanti Apartment, Kanke Road, Ranchi
                 </p>
               </div>
             </div>
