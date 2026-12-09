@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Heart, Eye, ShoppingBag, X } from 'lucide-react'
-import { formatPrice, categories } from '../data/products'
+import { formatPrice, categories, isComingSoon } from '../data/products'
 import { useShop } from '../context/ShopContext'
 import { prefersReducedMotion } from '../lib/motionPref'
 import QuickView from './QuickView'
@@ -54,6 +54,7 @@ export default function ProductCard({ product, index = 0 }) {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const wishlisted = isWishlisted(product.id)
   const categoryName = categories.find((c) => c.id === product.category)?.name
+  const comingSoon = isComingSoon(product)
 
   const isLabGrown = product.diamondType === 'lab-grown'
   const diamondBadge = product.diamondType ? (
@@ -83,7 +84,10 @@ export default function ProductCard({ product, index = 0 }) {
           </button>
 
           {product.isNew && <span className="product-badge">New</span>}
-          {diamondBadge && !product.isNew && (
+          {!product.isNew && comingSoon && (
+            <span className="product-badge">Coming Soon</span>
+          )}
+          {diamondBadge && !product.isNew && !comingSoon && (
             <span className={`product-badge diamond-badge ${isLabGrown ? 'lab-grown' : 'natural'}`}>
               {diamondBadge}
             </span>
@@ -101,12 +105,23 @@ export default function ProductCard({ product, index = 0 }) {
             <button className="product-action" onClick={() => setQuickView(true)}>
               <Eye size={15} strokeWidth={1.3} /> Quick View
             </button>
-            <button
-              className="product-action product-action-primary"
-              onClick={() => addToCart(product.id, product.sizes[0] ?? null)}
-            >
-              <ShoppingBag size={15} strokeWidth={1.3} /> Add to Bag
-            </button>
+            {comingSoon ? (
+              <button
+                type="button"
+                className="product-action product-action-disabled"
+                disabled
+                aria-disabled="true"
+              >
+                Coming Soon
+              </button>
+            ) : (
+              <button
+                className="product-action product-action-primary"
+                onClick={() => addToCart(product.id, product.sizes[0] ?? null)}
+              >
+                <ShoppingBag size={15} strokeWidth={1.3} /> Add to Bag
+              </button>
+            )}
           </div>
         </div>
 
@@ -122,7 +137,9 @@ export default function ProductCard({ product, index = 0 }) {
               </span>
             )}
           </div>
-          <span className="product-card-price">{formatPrice(product.price)}</span>
+          <span className={`product-card-price ${comingSoon ? 'is-coming-soon' : ''}`}>
+            {comingSoon ? (product.priceLabel || 'Coming Soon') : formatPrice(product.price)}
+          </span>
         </div>
       </motion.article>
 

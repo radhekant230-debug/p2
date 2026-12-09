@@ -737,18 +737,197 @@ export const products = [
     isNew: true,
     isFeatured: false,
   },
+  {
+    id: 38,
+    slug: 'emerald-halo-cascade-ad-earrings',
+    name: 'Emerald Halo Cascade AD Earrings',
+    category: 'earrings',
+    collection: 'high-jewellery',
+    price: null,
+    priceLabel: 'Coming Soon',
+    inStock: false,
+    comingSoon: true,
+    image: '/images/earrings/emerald-halo-cascade-ad-earrings.jpg',
+    images: ['/images/earrings/emerald-halo-cascade-ad-earrings.jpg'],
+    shortDescription:
+      'Geometric cascading American Diamond chandelier drop earrings crowned with a rich emerald-green solitaire halo.',
+    description:
+      'Geometric cascading American Diamond chandelier drop earrings crowned with a rich emerald-green solitaire halo.',
+    material: 'American Diamond & Emerald-Green Stone',
+    metal: 'Silver tone',
+    stone: 'American Diamond & Emerald-Green Stone',
+    sizes: [],
+    sizeLabel: '',
+    isNew: true,
+    isFeatured: false,
+  },
+  {
+    id: 39,
+    slug: 'sapphire-marquis-royal-drop-earrings',
+    name: 'Sapphire Marquis Royal Drop Earrings',
+    category: 'earrings',
+    collection: 'high-jewellery',
+    price: null,
+    priceLabel: 'Coming Soon',
+    inStock: false,
+    comingSoon: true,
+    image: '/images/earrings/sapphire-marquis-royal-drop-earrings.jpg',
+    images: ['/images/earrings/sapphire-marquis-royal-drop-earrings.jpg'],
+    shortDescription:
+      'Luminous silver-toned American Diamond oval drop earrings accented with deep sapphire-blue center stones.',
+    description:
+      'Luminous silver-toned American Diamond oval drop earrings accented with deep sapphire-blue center stones.',
+    material: 'American Diamond & Royal Sapphire Blue Stone',
+    metal: 'Silver tone',
+    stone: 'American Diamond & Royal Sapphire Blue Stone',
+    sizes: [],
+    sizeLabel: '',
+    isNew: true,
+    isFeatured: false,
+  },
+  {
+    id: 40,
+    slug: 'mayura-heritage-deer-pearl-danglers',
+    name: 'Mayura Heritage Deer Pearl Danglers',
+    category: 'earrings',
+    collection: 'bridal',
+    price: null,
+    priceLabel: 'Coming Soon',
+    inStock: false,
+    comingSoon: true,
+    image: '/images/earrings/mayura-heritage-deer-pearl-danglers.jpg',
+    images: ['/images/earrings/mayura-heritage-deer-pearl-danglers.jpg'],
+    shortDescription:
+      'Intricate deer-motif statement danglers adorned with micro-pavé stones, luminous pearls, and a teardrop amethyst-purple drop.',
+    description:
+      'Intricate deer-motif statement danglers adorned with micro-pavé stones, luminous pearls, and a teardrop amethyst-purple drop.',
+    material: 'CZ Diamonds, Freshwater Pearls & Amethyst-Pink Stones',
+    metal: 'Silver tone',
+    stone: 'CZ Diamonds, Freshwater Pearls & Amethyst-Pink Stones',
+    sizes: [],
+    sizeLabel: '',
+    isNew: true,
+    isFeatured: false,
+  },
+  {
+    id: 41,
+    slug: 'pastel-prism-multi-stone-statement-drops',
+    name: 'Pastel Prism Multi-Stone Statement Drops',
+    category: 'earrings',
+    collection: 'contemporary',
+    price: null,
+    priceLabel: 'Coming Soon',
+    inStock: false,
+    comingSoon: true,
+    image: '/images/earrings/pastel-prism-multi-stone-statement-drops.jpg',
+    images: ['/images/earrings/pastel-prism-multi-stone-statement-drops.jpg'],
+    shortDescription:
+      'Contemporary multi-stone drop earrings featuring lavender, ruby-pink, and aqua-mint stones framed in sparkling pavé work.',
+    description:
+      'Contemporary multi-stone drop earrings featuring lavender, ruby-pink, and aqua-mint stones framed in sparkling pavé work.',
+    material: 'Gold-Plated CZ & Multi-Color Pastel Stones',
+    metal: 'Gold tone',
+    stone: 'CZ & Multi-Color Pastel Stones',
+    sizes: [],
+    sizeLabel: '',
+    isNew: true,
+    isFeatured: false,
+  },
+  {
+    id: 42,
+    slug: 'rajwada-kundan-pearl-jhumka-danglers',
+    name: 'Rajwada Kundan Pearl Jhumka Danglers',
+    category: 'earrings',
+    collection: 'bridal',
+    price: null,
+    priceLabel: 'Coming Soon',
+    inStock: false,
+    comingSoon: true,
+    image: '/images/earrings/rajwada-kundan-pearl-jhumka-danglers.jpg',
+    images: ['/images/earrings/rajwada-kundan-pearl-jhumka-danglers.jpg'],
+    shortDescription:
+      'Grand traditional Kundan and ruby-emerald stud paired with a central miniature jhumka and cascading gold-pearl chains.',
+    description:
+      'Grand traditional Kundan and ruby-emerald stud paired with a central miniature jhumka and cascading gold-pearl chains.',
+    material: 'Antique Gold-Plated Kundan, Meenakari & Pearls',
+    metal: 'Antique gold tone',
+    stone: 'Kundan, Meenakari & Pearls',
+    sizes: [],
+    sizeLabel: '',
+    isNew: true,
+    isFeatured: false,
+  },
+  {
+    id: 43,
+    slug: 'navratna-royal-chandelier-danglers',
+    name: 'Navratna Royal Chandelier Danglers',
+    category: 'earrings',
+    collection: 'bridal',
+    price: null,
+    priceLabel: 'Coming Soon',
+    inStock: false,
+    comingSoon: true,
+    image: '/images/earrings/navratna-royal-chandelier-danglers.jpg',
+    images: ['/images/earrings/navratna-royal-chandelier-danglers.jpg'],
+    shortDescription:
+      'Opulent chandelier earrings studded with sapphire-blue, emerald-green, ruby-red, and citrine-yellow stones in pavé halos.',
+    description:
+      'Opulent chandelier earrings studded with sapphire-blue, emerald-green, ruby-red, and citrine-yellow stones in pavé halos.',
+    material: 'Gold-Plated CZ & Multi-Gemstone (Sapphire, Emerald, Ruby, Citrine)',
+    metal: 'Gold tone',
+    stone: 'Sapphire, Emerald, Ruby & Citrine CZ',
+    sizes: [],
+    sizeLabel: '',
+    isNew: true,
+    isFeatured: false,
+  },
+  {
+    id: 44,
+    slug: 'gulbahar-polki-ruby-floral-studs',
+    name: 'Gulbahar Polki & Ruby Floral Studs',
+    category: 'earrings',
+    collection: 'bridal',
+    price: null,
+    priceLabel: 'Coming Soon',
+    inStock: false,
+    comingSoon: true,
+    image: '/images/earrings/gulbahar-polki-ruby-floral-studs-1.jpg',
+    images: [
+      '/images/earrings/gulbahar-polki-ruby-floral-studs-1.jpg',
+      '/images/earrings/gulbahar-polki-ruby-floral-studs-2.jpg',
+    ],
+    shortDescription:
+      'Classic oversized floral stud earrings crafted with uncut Polki petals, an emerald center, and a vibrant ruby-red halo.',
+    description:
+      'Classic oversized floral stud earrings crafted with uncut Polki petals, an emerald center, and a vibrant ruby-red halo.',
+    material: 'Gold-Plated Polki Kundan, Emerald & Ruby Baguettes',
+    metal: 'Gold tone',
+    stone: 'Polki Kundan, Emerald & Ruby Baguettes',
+    sizes: [],
+    sizeLabel: '',
+    isNew: true,
+    isFeatured: false,
+  },
 ]
 
 export const categories = [
   { id: 'necklaces', name: 'Necklaces' },
+  { id: 'earrings', name: 'Earrings' },
   { id: 'rings', name: 'Rings' },
   { id: 'bangles', name: 'Bangles' },
   { id: 'bracelets', name: 'Bracelets' },
   { id: 'sets', name: 'Sets' },
 ]
 
-export const formatPrice = (value) =>
-  '₹' + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(value)
+export const isComingSoon = (product) =>
+  Boolean(product?.comingSoon || product?.inStock === false || typeof product?.price !== 'number')
+
+export const formatPrice = (value, fallback = 'Coming Soon') => {
+  if (typeof value !== 'number' || Number.isNaN(value)) {
+    return typeof value === 'string' && value.trim() ? value : fallback
+  }
+  return '₹' + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(value)
+}
 
 export const getProductBySlug = (slug) => products.find((p) => p.slug === slug)
 export const getCollectionById = (id) => collections.find((c) => c.id === id)

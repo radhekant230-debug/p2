@@ -9,6 +9,7 @@ const navItems = [
   { label: 'Jewellery', to: '/shop' },
   { label: 'Rings', to: '/shop?category=rings' },
   { label: 'Necklaces', to: '/shop?category=necklaces' },
+  { label: 'Earrings', to: '/earrings' },
   { label: 'Bangles', to: '/shop?category=bangles' },
   { label: 'Bracelets', to: '/shop?category=bracelets' },
   { label: 'Collections', to: '/collections' },
@@ -91,7 +92,10 @@ export default function Header() {
           {navItems.map((item) => {
             const isActive =
               location.pathname + location.search === item.to ||
-              (item.to !== '/shop' && location.pathname === item.to)
+              (item.to !== '/shop' && location.pathname === item.to) ||
+              (item.to === '/earrings' &&
+                location.pathname === '/shop' &&
+                new URLSearchParams(location.search).get('category') === 'earrings')
             return (
               <Link
                 key={item.label}

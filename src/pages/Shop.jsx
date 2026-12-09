@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import ProductGrid from '../components/ProductGrid'
 import { products, categories, collections } from '../data/products'
@@ -13,15 +13,18 @@ const sortOptions = [
 
 const categoryDescriptions = {
   necklaces: 'Necklaces and chains in gold- and silver-toned finishes.',
+  earrings: 'Statement studs, kundan jhumkas, and American Diamond danglers — coming soon.',
   rings: 'Rings set with cubic zirconia and coloured crystals.',
   bangles: 'Bangles in pairs and singles, from pavé to stone-set.',
   bracelets: 'Bracelets, cuffs and kadas for every occasion.',
   sets: 'Matching necklace and earring sets for festivals and weddings.',
 }
 
-export default function Shop() {
+export default function Shop({ initialCategory = null }) {
   const [params, setParams] = useSearchParams()
-  const category = params.get('category')
+  const location = useLocation()
+  const navigate = useNavigate()
+  const category = params.get('category') ?? initialCategory
   const collection = params.get('collection')
   const isNew = params.get('new') === '1'
   const sort = params.get('sort') || 'featured'
@@ -30,6 +33,22 @@ export default function Shop() {
     const next = new URLSearchParams(params)
     if (value) next.set(key, value)
     else next.delete(key)
+
+    if (initialCategory && key !== 'sort') {
+      const qs = next.toString()
+      navigate(qs ? `/shop?${qs}` : '/shop')
+      return
+    }
+    setParams(next, { replace: true })
+  }
+
+  const clearFilters = () => {
+    const next = new URLSearchParams(collection ? { collection } : {})
+    if (initialCategory || location.pathname !== '/shop') {
+      const qs = next.toString()
+      navigate(qs ? `/shop?${qs}` : '/shop')
+      return
+    }
     setParams(next, { replace: true })
   }
 
@@ -38,8 +57,16 @@ export default function Shop() {
     if (category) list = list.filter((p) => p.category === category)
     if (collection) list = list.filter((p) => p.collection === collection)
     if (isNew) list = list.filter((p) => p.isNew)
-    if (sort === 'price-asc') list.sort((a, b) => a.price - b.price)
-    if (sort === 'price-desc') list.sort((a, b) => b.price - a.price)
+    if (sort === 'price-asc' || sort === 'price-desc') {
+      list.sort((a, b) => {
+        const ap = typeof a.price === 'number' ? a.price : null
+        const bp = typeof b.price === 'number' ? b.price : null
+        if (ap === null && bp === null) return 0
+        if (ap === null) return 1
+        if (bp === null) return -1
+        return sort === 'price-asc' ? ap - bp : bp - ap
+      })
+    }
     if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name))
     return list
   }, [category, collection, isNew, sort])
@@ -74,7 +101,7 @@ export default function Shop() {
           <div className="filter-chips">
             <button
               className={`filter-chip ${!category && !isNew ? 'is-active' : ''}`}
-              onClick={() => setParams(new URLSearchParams(collection ? { collection } : {}), { replace: true })}
+              onClick={clearFilters}
             >
               All Imitation Jewellery
             </button>

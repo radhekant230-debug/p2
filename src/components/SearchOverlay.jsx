@@ -34,7 +34,8 @@ export default function SearchOverlay() {
           p.category.includes(q) ||
           p.collection.includes(q) ||
           p.stone.toLowerCase().includes(q) ||
-          p.metal.toLowerCase().includes(q)
+          p.metal.toLowerCase().includes(q) ||
+          p.material?.toLowerCase().includes(q)
       )
       .slice(0, 5)
   }, [query])

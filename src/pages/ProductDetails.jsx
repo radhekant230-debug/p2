@@ -2,7 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Heart, Minus, Plus, ChevronDown, Check } from 'lucide-react'
-import { getProductBySlug, getCollectionById, products, formatPrice, categories } from '../data/products'
+import {
+  getProductBySlug,
+  getCollectionById,
+  products,
+  formatPrice,
+  categories,
+  isComingSoon,
+} from '../data/products'
 import { useShop } from '../context/ShopContext'
 import { prefersReducedMotion } from '../lib/motionPref'
 import ProductCard from '../components/ProductCard'
@@ -104,6 +111,21 @@ export default function ProductDetails() {
 
   if (!product) return <NotFound />
 
+  const comingSoon = isComingSoon(product)
+  const gallerySlides =
+    Array.isArray(product.images) && product.images.length > 1
+      ? product.images.map((src, i) => ({
+          src,
+          label: `View ${i + 1}`,
+          position: 'center center',
+        }))
+      : views.map((v) => ({
+          src: product.image,
+          label: v.label,
+          position: v.position,
+        }))
+  const currentSlide = gallerySlides[view] ?? gallerySlides[0]
+
   const wishlisted = isWishlisted(product.id)
   const related = products
     .filter(
@@ -148,30 +170,30 @@ export default function ProductDetails() {
             >
               <img
                 key={view}
-                src={product.image}
-                alt={`${product.name} — ${views[view].label}`}
-                style={{ objectPosition: views[view].position }}
+                src={currentSlide.src}
+                alt={`${product.name} — ${currentSlide.label}`}
+                style={{ objectPosition: currentSlide.position }}
                 className="pdp-img"
               />
               {zoomPos && (
                 <div
                   className="pdp-zoom-lens"
                   style={{
-                    backgroundImage: `url(${product.image})`,
+                    backgroundImage: `url(${currentSlide.src})`,
                     backgroundPosition: `${zoomPos.x}% ${zoomPos.y}%`,
                   }}
                 />
               )}
             </div>
             <div className="pdp-thumbs">
-              {views.map((v, i) => (
+              {gallerySlides.map((slide, i) => (
                 <button
-                  key={v.label}
+                  key={`${slide.src}-${slide.label}`}
                   className={`pdp-thumb ${view === i ? 'is-active' : ''}`}
                   onClick={() => setView(i)}
-                  aria-label={v.label}
+                  aria-label={slide.label}
                 >
-                  <img src={product.image} alt="" style={{ objectPosition: v.position }} />
+                  <img src={slide.src} alt="" style={{ objectPosition: slide.position }} />
                 </button>
               ))}
             </div>
@@ -185,7 +207,9 @@ export default function ProductDetails() {
           >
             <span className="section-eyebrow">{getCollectionById(product.collection)?.name}</span>
             <h1 className="pdp-name">{product.name}</h1>
-            <p className="pdp-price">{formatPrice(product.price)}</p>
+            <p className={`pdp-price ${comingSoon ? 'is-coming-soon' : ''}`}>
+              {comingSoon ? (product.priceLabel || 'Coming Soon') : formatPrice(product.price)}
+            </p>
             <p className="pdp-desc">{product.description}</p>
 
             <dl className="pdp-specs">
@@ -220,40 +244,53 @@ export default function ProductDetails() {
               </div>
             )}
 
-            <div className="qty-selector">
-              <span className="size-selector-label">Quantity</span>
-              <div className="qty-control large">
-                <button aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))}>
-                  <Minus size={15} strokeWidth={1.3} />
-                </button>
-                <span>{qty}</span>
-                <button aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(9, q + 1))}>
-                  <Plus size={15} strokeWidth={1.3} />
-                </button>
+            {!comingSoon && (
+              <div className="qty-selector">
+                <span className="size-selector-label">Quantity</span>
+                <div className="qty-control large">
+                  <button aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))}>
+                    <Minus size={15} strokeWidth={1.3} />
+                  </button>
+                  <span>{qty}</span>
+                  <button aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(9, q + 1))}>
+                    <Plus size={15} strokeWidth={1.3} />
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="pdp-actions">
-              <button className="btn btn-dark btn-block" onClick={handleAdd}>
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={added ? 'added' : 'add'}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
-                    className="btn-label"
-                  >
-                    {added ? (
-                      <>
-                        <Check size={16} strokeWidth={1.4} /> Added to Bag
-                      </>
-                    ) : (
-                      'Add to Bag'
-                    )}
-                  </motion.span>
-                </AnimatePresence>
-              </button>
+              {comingSoon ? (
+                <button
+                  type="button"
+                  className="btn btn-disabled btn-block"
+                  disabled
+                  aria-disabled="true"
+                >
+                  Coming Soon
+                </button>
+              ) : (
+                <button className="btn btn-dark btn-block" onClick={handleAdd}>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={added ? 'added' : 'add'}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25 }}
+                      className="btn-label"
+                    >
+                      {added ? (
+                        <>
+                          <Check size={16} strokeWidth={1.4} /> Added to Bag
+                        </>
+                      ) : (
+                        'Add to Bag'
+                      )}
+                    </motion.span>
+                  </AnimatePresence>
+                </button>
+              )}
               <button
                 className={`btn-icon-square ${wishlisted ? 'is-active' : ''}`}
                 aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
@@ -264,7 +301,9 @@ export default function ProductDetails() {
             </div>
 
             <p className="pdp-service-note">
-              Complimentary shipping, gift wrapping &amp; lifetime care included.
+              {comingSoon
+                ? 'Upcoming release — save this piece to your wishlist to revisit at launch.'
+                : 'Complimentary shipping, gift wrapping & lifetime care included.'}
             </p>
 
             <div className="pdp-accordion">

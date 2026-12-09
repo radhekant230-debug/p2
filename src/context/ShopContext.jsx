@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { products } from '../data/products'
+import { products, isComingSoon } from '../data/products'
 
 const ShopContext = createContext(null)
 
@@ -22,6 +22,8 @@ export function ShopProvider({ children }) {
   useEffect(() => localStorage.setItem('zeyura-wishlist', JSON.stringify(wishlist)), [wishlist])
 
   const addToCart = (productId, size = null, qty = 1) => {
+    const product = products.find((p) => p.id === productId)
+    if (!product || isComingSoon(product)) return
     setCart((prev) => {
       const key = `${productId}::${size ?? ''}`
       const existing = prev.find((item) => item.key === key)
@@ -66,7 +68,10 @@ export function ShopProvider({ children }) {
   )
 
   const cartCount = cartLines.reduce((sum, line) => sum + line.qty, 0)
-  const subtotal = cartLines.reduce((sum, line) => sum + line.qty * line.product.price, 0)
+  const subtotal = cartLines.reduce(
+    (sum, line) => sum + line.qty * (typeof line.product.price === 'number' ? line.product.price : 0),
+    0
+  )
 
   const wishlistProducts = useMemo(
     () => wishlist.map((id) => products.find((p) => p.id === id)).filter(Boolean),
