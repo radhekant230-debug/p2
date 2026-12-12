@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Heart, Eye, ShoppingBag, X } from 'lucide-react'
-import { formatPrice, categories, isComingSoon } from '../data/products'
+import { formatPrice, categories, collections, isComingSoon } from '../data/products'
 import { useShop } from '../context/ShopContext'
 import { prefersReducedMotion } from '../lib/motionPref'
 import QuickView from './QuickView'
@@ -53,7 +53,8 @@ export default function ProductCard({ product, index = 0 }) {
   const [quickView, setQuickView] = useState(false)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const wishlisted = isWishlisted(product.id)
-  const categoryName = categories.find((c) => c.id === product.category)?.name
+  const categoryName = product.categoryName || categories.find((c) => c.id === product.category)?.name
+  const collectionName = product.collectionName || collections.find((c) => c.id === product.collection)?.name
   const comingSoon = isComingSoon(product)
 
   const isLabGrown = product.diamondType === 'lab-grown'
@@ -130,13 +131,19 @@ export default function ProductCard({ product, index = 0 }) {
             <h3 className="product-card-name">{product.name}</h3>
           </Link>
           <div className="product-card-category-row">
-            <span className="product-card-category">{categoryName}</span>
+            <span className="product-card-category">
+              {categoryName}
+              {collectionName ? ` · ${collectionName}` : ''}
+            </span>
             {diamondBadge && (
               <span className={`product-card-diamond ${isLabGrown ? 'lab-grown' : 'natural'}`}>
                 {diamondBadge}
               </span>
             )}
           </div>
+          {product.description && (
+            <p className="product-card-desc">{product.description}</p>
+          )}
           <span className={`product-card-price ${comingSoon ? 'is-coming-soon' : ''}`}>
             {comingSoon ? (product.priceLabel || 'Coming Soon') : formatPrice(product.price)}
           </span>

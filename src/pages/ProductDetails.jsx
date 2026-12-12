@@ -22,40 +22,54 @@ const views = [
   { label: 'Lower detail', position: 'center 78%' },
 ]
 
-const accordionItems = (product) => [
-  {
-    title: 'Product Details',
-    body: (
-      <dl className="spec-list">
-        <div>
-          <dt>Reference</dt>
-          <dd>MA-{String(product.id).padStart(4, '0')}</dd>
-        </div>
-        <div>
-          <dt>Collection</dt>
-          <dd>{getCollectionById(product.collection)?.name}</dd>
-        </div>
-        <div>
-          <dt>Category</dt>
-          <dd>{categories.find((c) => c.id === product.category)?.name}</dd>
-        </div>
-        <div>
-          <dt>Stone</dt>
-          <dd>{product.stone}</dd>
-        </div>
-      </dl>
-    ),
-  },
-  {
-    title: 'Materials & Craftsmanship',
-    body: (
-      <p>
-        Set in {product.material.toLowerCase()} and finished entirely by hand in the Zeyura
-        atelier. Each piece is plated for lasting shine, set with hand-selected stones and
-        accompanied by our care guide so it stays bright for years of wear.
-      </p>
-    ),
-  },
+const accordionItems = (product) => {
+  const collectionName = product.collectionName || getCollectionById(product.collection)?.name
+  const categoryName =
+    product.categoryName || categories.find((c) => c.id === product.category)?.name
+  const statusLabel = product.status || (isComingSoon(product) ? 'Coming Soon' : 'In Stock')
+
+  return [
+    {
+      title: 'Product Details',
+      body: (
+        <dl className="spec-list">
+          <div>
+            <dt>Reference</dt>
+            <dd>{String(product.id).toUpperCase()}</dd>
+          </div>
+          <div>
+            <dt>Category</dt>
+            <dd>{categoryName}</dd>
+          </div>
+          <div>
+            <dt>Collection</dt>
+            <dd>{collectionName}</dd>
+          </div>
+          <div>
+            <dt>Availability</dt>
+            <dd>{statusLabel}</dd>
+          </div>
+          {product.stone && (
+            <div>
+              <dt>Stone</dt>
+              <dd>{product.stone}</dd>
+            </div>
+          )}
+        </dl>
+      ),
+    },
+    {
+      title: 'Materials & Craftsmanship',
+      body: (
+        <p>
+          {product.material
+            ? `Set in ${product.material.toLowerCase()} and finished entirely by hand in the Zeyura atelier. `
+            : `Crafted in the ${collectionName} edit and finished by hand in the Zeyura atelier. `}
+          Each piece is plated for lasting shine, set with hand-selected stones and accompanied by
+          our care guide so it stays bright for years of wear.
+        </p>
+      ),
+    },
   {
     title: 'Shipping',
     body: (
@@ -88,6 +102,7 @@ const accordionItems = (product) => [
     ),
   },
 ]
+}
 
 export default function ProductDetails() {
   const { slug } = useParams()
@@ -214,17 +229,35 @@ export default function ProductDetails() {
 
             <dl className="pdp-specs">
               <div>
-                <dt>Material</dt>
-                <dd>{product.material}</dd>
+                <dt>Category</dt>
+                <dd>{product.categoryName || categories.find((c) => c.id === product.category)?.name}</dd>
               </div>
               <div>
-                <dt>Metal</dt>
-                <dd>{product.metal}</dd>
+                <dt>Collection</dt>
+                <dd>{product.collectionName || getCollectionById(product.collection)?.name}</dd>
               </div>
               <div>
-                <dt>Stone</dt>
-                <dd>{product.stone}</dd>
+                <dt>Status</dt>
+                <dd>{product.status || (comingSoon ? 'Coming Soon' : 'In Stock')}</dd>
               </div>
+              {product.material && (
+                <div>
+                  <dt>Material</dt>
+                  <dd>{product.material}</dd>
+                </div>
+              )}
+              {product.metal && (
+                <div>
+                  <dt>Metal</dt>
+                  <dd>{product.metal}</dd>
+                </div>
+              )}
+              {product.stone && (
+                <div>
+                  <dt>Stone</dt>
+                  <dd>{product.stone}</dd>
+                </div>
+              )}
             </dl>
 
             {product.sizes.length > 0 && (

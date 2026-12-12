@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, Heart } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { formatPrice, isComingSoon } from '../data/products'
+import { formatPrice, isComingSoon, categories, collections } from '../data/products'
 import { useShop } from '../context/ShopContext'
 
 export default function QuickView({ product, onClose }) {
@@ -11,6 +11,8 @@ export default function QuickView({ product, onClose }) {
   const [activeImage, setActiveImage] = useState(0)
   const wishlisted = isWishlisted(product.id)
   const comingSoon = isComingSoon(product)
+  const categoryName = product.categoryName || categories.find((c) => c.id === product.category)?.name
+  const collectionName = product.collectionName || collections.find((c) => c.id === product.collection)?.name
   const gallery =
     Array.isArray(product.images) && product.images.length > 0
       ? product.images
@@ -65,7 +67,10 @@ export default function QuickView({ product, onClose }) {
           </div>
 
           <div className="quick-view-body">
-            <span className="product-card-category">Zeyura by Anshika</span>
+            <span className="product-card-category">
+              {categoryName}
+              {collectionName ? ` · ${collectionName}` : ''}
+            </span>
             <h3>{product.name}</h3>
             <p className={`quick-view-price ${comingSoon ? 'is-coming-soon' : ''}`}>
               {comingSoon ? (product.priceLabel || 'Coming Soon') : formatPrice(product.price)}

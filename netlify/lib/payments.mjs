@@ -275,7 +275,10 @@ export function deriveStatus(order, payments = []) {
 
 // ---------------------------------------------------------------- handlers
 
-export async function handleCreateOrder(req, { env = process.env, fetch: fetchImpl = globalThis.fetch } = {}) {
+export async function handleCreateOrder(
+  req,
+  { env = process.env, fetch: fetchImpl = globalThis.fetch, catalogue = products } = {}
+) {
   if (req.method !== 'POST') return fail(405, 'METHOD_NOT_ALLOWED', 'Use POST.')
   const cfg = getConfig(env)
   if (!cfg.ready) return notConfigured(cfg)
@@ -283,7 +286,7 @@ export async function handleCreateOrder(req, { env = process.env, fetch: fetchIm
   let body, cart, customer
   try {
     body = await readJson(req)
-    cart = priceCart(body.items)
+    cart = priceCart(body.items, catalogue)
     customer = validateCustomer(body.customer)
   } catch (err) {
     if (err.code === 'VALIDATION_ERROR') return json(400, { ok: false, code: err.code, message: err.message, fields: err.fields })
@@ -411,7 +414,10 @@ export async function handleVerifyPayment(req, { env = process.env, fetch: fetch
   })
 }
 
-export async function handleOrderStatus(req, { env = process.env, fetch: fetchImpl = globalThis.fetch } = {}) {
+export async function handleOrderStatus(
+  req,
+  { env = process.env, fetch: fetchImpl = globalThis.fetch, catalogue = products } = {}
+) {
   if (req.method !== 'GET') return fail(405, 'METHOD_NOT_ALLOWED', 'Use GET.')
   const cfg = getConfig(env)
   if (!cfg.ready) return notConfigured(cfg)
@@ -448,7 +454,7 @@ export async function handleOrderStatus(req, { env = process.env, fetch: fetchIm
     amount: order.amount,
     currency: order.currency,
     createdAt: order.created_at,
-    items: decodeItems(n.items),
+    items: decodeItems(n.items, catalogue),
     customer: { name: n.name, email: maskEmail(n.email), city: n.city, state: n.state, pincode: n.pincode },
     prefill: { name: n.name, email: n.email, contact: n.phone },
     payment: payment

@@ -24,7 +24,7 @@ export default function Home() {
             <span className="section-eyebrow">Curated Worlds</span>
             <h2 className="section-title">Featured Collections</h2>
             <p className="section-intro">
-              Four signature edits — from anti-tarnish daily wear to festive Kundan and AD sets.
+              Three signature edits — AD Sets, Festive Kundan, and Anti-Tarnish Daily Wear.
             </p>
           </div>
         </Reveal>

@@ -7,11 +7,9 @@ import MobileMenu from './MobileMenu'
 const navItems = [
   { label: 'New Arrivals', to: '/shop?new=1' },
   { label: 'Jewellery', to: '/shop' },
-  { label: 'Rings', to: '/shop?category=rings' },
   { label: 'Necklaces', to: '/shop?category=necklaces' },
   { label: 'Earrings', to: '/earrings' },
   { label: 'Bangles', to: '/shop?category=bangles' },
-  { label: 'Bracelets', to: '/shop?category=bracelets' },
   { label: 'Collections', to: '/collections' },
   { label: 'About', to: '/about' },
 ]
@@ -90,12 +88,21 @@ export default function Header() {
 
         <nav className="main-nav desktop-only">
           {navItems.map((item) => {
+            const searchParams = new URLSearchParams(location.search)
             const isActive =
               location.pathname + location.search === item.to ||
               (item.to !== '/shop' && location.pathname === item.to) ||
               (item.to === '/earrings' &&
                 location.pathname === '/shop' &&
-                new URLSearchParams(location.search).get('category') === 'earrings')
+                searchParams.get('category') === 'earrings') ||
+              (item.to === '/shop?category=necklaces' &&
+                location.pathname === '/necklaces') ||
+              (item.to === '/shop?category=bangles' &&
+                location.pathname === '/bangles') ||
+              (item.to === '/shop' &&
+                location.pathname === '/shop' &&
+                !searchParams.get('category') &&
+                !searchParams.get('new'))
             return (
               <Link
                 key={item.label}

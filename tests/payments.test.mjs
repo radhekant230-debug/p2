@@ -25,8 +25,26 @@ const ENV = {
   RAZORPAY_WEBHOOK_SECRET: 'fake_webhook_secret',
   RAZORPAY_MODE: 'test',
 }
-const P1 = products[0]
-const P2 = products[1]
+const TEST_CATALOGUE = [
+  {
+    id: 1,
+    slug: 'test-necklace-set',
+    name: 'Test Necklace Set',
+    price: 2500,
+    sizes: [],
+    image: '/images/necklaces/silver-ad-solitaire-necklace-set.jpg',
+  },
+  {
+    id: 2,
+    slug: 'test-kada-pair',
+    name: 'Test Kada Pair',
+    price: 3000,
+    sizes: [],
+    image: '/images/bangles/antique-gold-floral-polki-kada-pair.jpg',
+  },
+]
+const P1 = TEST_CATALOGUE[0]
+const P2 = TEST_CATALOGUE[1]
 const customer = {
   name: 'Test Customer',
   email: 'test@example.com',
@@ -93,7 +111,7 @@ function fakeRazorpay() {
 async function createOrder(rzp, body = {}) {
   const res = await handleCreateOrder(
     post('/api/create-order', { items: [{ productId: P1.id, qty: 2 }], customer, ...body }),
-    { env: ENV, fetch: rzp.fetch }
+    { env: ENV, fetch: rzp.fetch, catalogue: TEST_CATALOGUE }
   )
   return { res, data: await res.json() }
 }
@@ -125,25 +143,28 @@ test('health endpoint reports booleans only', async () => {
 // ------------------------------------------------------------ pricing
 
 test('amount is computed server-side in paise from the catalogue', () => {
-  const r = priceCart([{ productId: P1.id, qty: 2 }, { productId: P2.id, qty: 1 }])
+  const r = priceCart([{ productId: P1.id, qty: 2 }, { productId: P2.id, qty: 1 }], TEST_CATALOGUE)
   assert.equal(r.totalRupees, P1.price * 2 + P2.price)
   assert.equal(r.amountPaise, (P1.price * 2 + P2.price) * 100)
   assert.equal(r.currency, 'INR')
 })
 
 test('client-supplied prices are ignored', () => {
-  const r = priceCart([{ productId: P1.id, qty: 1, price: 1, unitPrice: 1 }])
+  const r = priceCart([{ productId: P1.id, qty: 1, price: 1, unitPrice: 1 }], TEST_CATALOGUE)
   assert.equal(r.amountPaise, P1.price * 100)
 })
 
 test('invalid carts are rejected', () => {
-  assert.throws(() => priceCart([]), /empty/)
-  assert.throws(() => priceCart([{ productId: 999999, qty: 1 }]), /no longer available/)
-  assert.throws(() => priceCart([{ productId: P1.id, qty: 0 }]), /Quantity/)
-  assert.throws(() => priceCart([{ productId: P1.id, qty: 1.5 }]), /Quantity/)
-  assert.throws(() => priceCart([{ productId: P1.id, qty: 11 }]), /Quantity/)
-  assert.throws(() => priceCart([{ productId: P1.id, qty: 6 }, { productId: P1.id, qty: 6 }]), /Quantity/)
-  assert.throws(() => priceCart([{ productId: P1.id, qty: 1, size: 'XL' }]), /not sold in sizes/)
+  assert.throws(() => priceCart([], TEST_CATALOGUE), /empty/)
+  assert.throws(() => priceCart([{ productId: 999999, qty: 1 }], TEST_CATALOGUE), /no longer available/)
+  assert.throws(() => priceCart([{ productId: P1.id, qty: 0 }], TEST_CATALOGUE), /Quantity/)
+  assert.throws(() => priceCart([{ productId: P1.id, qty: 1.5 }], TEST_CATALOGUE), /Quantity/)
+  assert.throws(() => priceCart([{ productId: P1.id, qty: 11 }], TEST_CATALOGUE), /Quantity/)
+  assert.throws(() => priceCart([{ productId: P1.id, qty: 6 }, { productId: P1.id, qty: 6 }], TEST_CATALOGUE), /Quantity/)
+  assert.throws(() => priceCart([{ productId: P1.id, qty: 1, size: 'XL' }], TEST_CATALOGUE), /not sold in sizes/)
+  if (products.length > 0 && products[0].comingSoon) {
+    assert.throws(() => priceCart([{ productId: products[0].id, qty: 1 }]), /no longer available|cannot be purchased online/)
+  }
 })
 
 test('sized products require a valid size', () => {
@@ -153,8 +174,8 @@ test('sized products require a valid size', () => {
 })
 
 test('items round-trip through Razorpay notes', () => {
-  const { lines } = priceCart([{ productId: P1.id, qty: 2 }, { productId: P2.id, qty: 1 }])
-  const decoded = decodeItems(encodeItems(lines))
+  const { lines } = priceCart([{ productId: P1.id, qty: 2 }, { productId: P2.id, qty: 1 }], TEST_CATALOGUE)
+  const decoded = decodeItems(encodeItems(lines), TEST_CATALOGUE)
   assert.deepEqual(decoded.map((d) => [d.productId, d.qty]), [[P1.id, 2], [P2.id, 1]])
 })
 
@@ -196,7 +217,7 @@ test('wrong API credentials -> 503 not configured (no leak)', async () => {
   const rzp = fakeRazorpay()
   const res = await handleCreateOrder(
     post('/api/create-order', { items: [{ productId: P1.id, qty: 1 }], customer }),
-    { env: { ...ENV, RAZORPAY_KEY_SECRET: 'wrong' }, fetch: rzp.fetch }
+    { env: { ...ENV, RAZORPAY_KEY_SECRET: 'wrong' }, fetch: rzp.fetch, catalogue: TEST_CATALOGUE }
   )
   assert.equal(res.status, 503)
 })
@@ -302,7 +323,7 @@ test('malformed verify body -> 400', async () => {
 // ------------------------------------------------------------ order status (refresh-safe)
 
 const status = (rzp, id, token) =>
-  handleOrderStatus(new Request(`https://x/api/order-status?id=${id}&token=${token}`), { env: ENV, fetch: rzp.fetch })
+  handleOrderStatus(new Request(`https://x/api/order-status?id=${id}&token=${token}`), { env: ENV, fetch: rzp.fetch, catalogue: TEST_CATALOGUE })
 
 test('status reflects Razorpay: created -> failed -> paid; survives refresh', async () => {
   const rzp = fakeRazorpay()
