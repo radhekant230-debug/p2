@@ -52,9 +52,7 @@ export default function App() {
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Shop />} />
-            <Route path="/necklaces" element={<Shop initialCategory="necklaces" />} />
             <Route path="/earrings" element={<Shop initialCategory="earrings" />} />
-            <Route path="/bangles" element={<Shop initialCategory="bangles" />} />
             <Route path="/collections" element={<Collections />} />
             <Route path="/product/:slug" element={<ProductDetails />} />
             <Route path="/about" element={<About />} />

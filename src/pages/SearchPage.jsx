@@ -18,7 +18,7 @@ export default function SearchPage() {
         p.description.toLowerCase().includes(term) ||
         p.category.includes(term) ||
         p.collection.includes(term) ||
-        p.collectionName?.toLowerCase().includes(term) ||
+        p.collectionTag?.toLowerCase().includes(term) ||
         p.metal?.toLowerCase().includes(term) ||
         p.stone?.toLowerCase().includes(term) ||
         p.material?.toLowerCase().includes(term)

@@ -6,14 +6,24 @@ import { products, categories, collections } from '../data/products'
 
 const sortOptions = [
   { id: 'featured', label: 'Featured' },
+  { id: 'price-asc', label: 'Price — Low to High' },
+  { id: 'price-desc', label: 'Price — High to Low' },
   { id: 'name', label: 'A — Z' },
-  { id: 'category', label: 'By Category' },
 ]
 
 const categoryDescriptions = {
-  necklaces: 'Statement chokers, Hasli collars, and AD necklace sets — launching soon.',
-  earrings: 'Faceted AD drop earrings and solitaire daily-wear studs — launching soon.',
-  bangles: 'Hand-finished Kundan, Polki, and Meenakari kada bangle pairs — launching soon.',
+  necklaces: 'Necklaces and chains in gold- and silver-toned finishes.',
+  earrings: 'Statement studs, kundan jhumkas, and American Diamond danglers — coming soon.',
+  rings: 'Rings set with cubic zirconia and coloured crystals.',
+  bangles: 'Bangles in pairs and singles, from pavé to stone-set.',
+  bracelets: 'Bracelets, cuffs and kadas for every occasion.',
+  sets: 'Matching necklace and earring sets for festivals and weddings.',
+}
+
+const collectionAliases = {
+  'ad-sets': 'high-jewellery',
+  'festive-kundan': 'bridal',
+  'anti-tarnish-daily-wear': 'timeless',
 }
 
 export default function Shop({ initialCategory = null }) {
@@ -21,7 +31,8 @@ export default function Shop({ initialCategory = null }) {
   const location = useLocation()
   const navigate = useNavigate()
   const category = params.get('category') ?? initialCategory
-  const collection = params.get('collection')
+  const rawCollection = params.get('collection')
+  const collection = collectionAliases[rawCollection] ?? rawCollection
   const isNew = params.get('new') === '1'
   const sort = params.get('sort') || 'featured'
 
@@ -53,8 +64,17 @@ export default function Shop({ initialCategory = null }) {
     if (category) list = list.filter((p) => p.category === category)
     if (collection) list = list.filter((p) => p.collection === collection)
     if (isNew) list = list.filter((p) => p.isNew)
+    if (sort === 'price-asc' || sort === 'price-desc') {
+      list.sort((a, b) => {
+        const ap = typeof a.price === 'number' ? a.price : null
+        const bp = typeof b.price === 'number' ? b.price : null
+        if (ap === null && bp === null) return 0
+        if (ap === null) return 1
+        if (bp === null) return -1
+        return sort === 'price-asc' ? ap - bp : bp - ap
+      })
+    }
     if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name))
-    if (sort === 'category') list.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name))
     return list
   }, [category, collection, isNew, sort])
 
@@ -77,7 +97,7 @@ export default function Shop({ initialCategory = null }) {
     ? activeCollection.description
     : activeCategory
       ? categoryDescriptions[activeCategory.id]
-      : 'Every piece in our upcoming imitation jewellery range, crafted for timeless elegance — launching soon.'
+      : 'Every piece in our imitation jewellery range, finished by hand and priced for every day.'
 
   return (
     <>

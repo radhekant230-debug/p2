@@ -10,7 +10,7 @@ export default function Collections() {
       <PageHeader
         eyebrow="Curated Worlds"
         title="Collections"
-        text="Three signature edits — AD Sets, Festive Kundan, and Anti-Tarnish Daily Wear."
+        text="Four signature edits — from anti-tarnish everyday wear and minimal AD rings to festive Kundan and statement bridal sets."
       />
 
       <section className="section container collections-page">

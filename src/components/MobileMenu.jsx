@@ -5,9 +5,12 @@ import { Link } from 'react-router-dom'
 const links = [
   { label: 'New Arrivals', to: '/shop?new=1' },
   { label: 'Jewellery', to: '/shop' },
+  { label: 'Rings', to: '/shop?category=rings' },
   { label: 'Necklaces', to: '/shop?category=necklaces' },
   { label: 'Earrings', to: '/earrings' },
   { label: 'Bangles', to: '/shop?category=bangles' },
+  { label: 'Bracelets', to: '/shop?category=bracelets' },
+  { label: 'Sets', to: '/shop?category=sets' },
   { label: 'Collections', to: '/collections' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },

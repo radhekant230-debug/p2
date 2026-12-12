@@ -22,54 +22,42 @@ const views = [
   { label: 'Lower detail', position: 'center 78%' },
 ]
 
-const accordionItems = (product) => {
-  const collectionName = product.collectionName || getCollectionById(product.collection)?.name
-  const categoryName =
-    product.categoryName || categories.find((c) => c.id === product.category)?.name
-  const statusLabel = product.status || (isComingSoon(product) ? 'Coming Soon' : 'In Stock')
-
-  return [
-    {
-      title: 'Product Details',
-      body: (
-        <dl className="spec-list">
+const accordionItems = (product) => [
+  {
+    title: 'Product Details',
+    body: (
+      <dl className="spec-list">
+        <div>
+          <dt>Reference</dt>
+          <dd>MA-{String(product.id).padStart(4, '0')}</dd>
+        </div>
+        <div>
+          <dt>Collection</dt>
+          <dd>{product.collectionTag || getCollectionById(product.collection)?.name}</dd>
+        </div>
+        <div>
+          <dt>Category</dt>
+          <dd>{categories.find((c) => c.id === product.category)?.name}</dd>
+        </div>
+        {product.stone && (
           <div>
-            <dt>Reference</dt>
-            <dd>{String(product.id).toUpperCase()}</dd>
+            <dt>Stone</dt>
+            <dd>{product.stone}</dd>
           </div>
-          <div>
-            <dt>Category</dt>
-            <dd>{categoryName}</dd>
-          </div>
-          <div>
-            <dt>Collection</dt>
-            <dd>{collectionName}</dd>
-          </div>
-          <div>
-            <dt>Availability</dt>
-            <dd>{statusLabel}</dd>
-          </div>
-          {product.stone && (
-            <div>
-              <dt>Stone</dt>
-              <dd>{product.stone}</dd>
-            </div>
-          )}
-        </dl>
-      ),
-    },
-    {
-      title: 'Materials & Craftsmanship',
-      body: (
-        <p>
-          {product.material
-            ? `Set in ${product.material.toLowerCase()} and finished entirely by hand in the Zeyura atelier. `
-            : `Crafted in the ${collectionName} edit and finished by hand in the Zeyura atelier. `}
-          Each piece is plated for lasting shine, set with hand-selected stones and accompanied by
-          our care guide so it stays bright for years of wear.
-        </p>
-      ),
-    },
+        )}
+      </dl>
+    ),
+  },
+  {
+    title: 'Materials & Craftsmanship',
+    body: (
+      <p>
+        Set in {product.material.toLowerCase()} and finished entirely by hand in the Zeyura
+        atelier. Each piece is plated for lasting shine, set with hand-selected stones and
+        accompanied by our care guide so it stays bright for years of wear.
+      </p>
+    ),
+  },
   {
     title: 'Shipping',
     body: (
@@ -102,7 +90,6 @@ const accordionItems = (product) => {
     ),
   },
 ]
-}
 
 export default function ProductDetails() {
   const { slug } = useParams()
@@ -220,7 +207,9 @@ export default function ProductDetails() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="section-eyebrow">{getCollectionById(product.collection)?.name}</span>
+            <span className="section-eyebrow">
+              {product.collectionTag || getCollectionById(product.collection)?.name}
+            </span>
             <h1 className="pdp-name">{product.name}</h1>
             <p className={`pdp-price ${comingSoon ? 'is-coming-soon' : ''}`}>
               {comingSoon ? (product.priceLabel || 'Coming Soon') : formatPrice(product.price)}
@@ -230,15 +219,11 @@ export default function ProductDetails() {
             <dl className="pdp-specs">
               <div>
                 <dt>Category</dt>
-                <dd>{product.categoryName || categories.find((c) => c.id === product.category)?.name}</dd>
+                <dd>{categories.find((c) => c.id === product.category)?.name}</dd>
               </div>
               <div>
                 <dt>Collection</dt>
-                <dd>{product.collectionName || getCollectionById(product.collection)?.name}</dd>
-              </div>
-              <div>
-                <dt>Status</dt>
-                <dd>{product.status || (comingSoon ? 'Coming Soon' : 'In Stock')}</dd>
+                <dd>{product.collectionTag || getCollectionById(product.collection)?.name}</dd>
               </div>
               {product.material && (
                 <div>

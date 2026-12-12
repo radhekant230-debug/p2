@@ -53,8 +53,9 @@ export default function ProductCard({ product, index = 0 }) {
   const [quickView, setQuickView] = useState(false)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const wishlisted = isWishlisted(product.id)
-  const categoryName = product.categoryName || categories.find((c) => c.id === product.category)?.name
-  const collectionName = product.collectionName || collections.find((c) => c.id === product.collection)?.name
+  const categoryName = categories.find((c) => c.id === product.category)?.name
+  const collectionName =
+    product.collectionTag || collections.find((c) => c.id === product.collection)?.name
   const comingSoon = isComingSoon(product)
 
   const isLabGrown = product.diamondType === 'lab-grown'
@@ -133,7 +134,7 @@ export default function ProductCard({ product, index = 0 }) {
           <div className="product-card-category-row">
             <span className="product-card-category">
               {categoryName}
-              {collectionName ? ` · ${collectionName}` : ''}
+              {comingSoon && collectionName ? ` · ${collectionName}` : ''}
             </span>
             {diamondBadge && (
               <span className={`product-card-diamond ${isLabGrown ? 'lab-grown' : 'natural'}`}>
@@ -141,7 +142,7 @@ export default function ProductCard({ product, index = 0 }) {
               </span>
             )}
           </div>
-          {product.description && (
+          {comingSoon && product.description && (
             <p className="product-card-desc">{product.description}</p>
           )}
           <span className={`product-card-price ${comingSoon ? 'is-coming-soon' : ''}`}>

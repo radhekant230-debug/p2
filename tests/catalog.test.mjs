@@ -4,51 +4,50 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { products, categories, collections, formatPrice, isComingSoon } from '../src/data/products.js'
+import { priceCart } from '../netlify/lib/payments.mjs'
 
 const rootDir = fileURLToPath(new URL('..', import.meta.url))
 
-test('Catalog strictly defines Necklaces, Earrings, and Bangles categories and 3 Featured Collections', () => {
-  assert.deepEqual(
-    categories.map((c) => c.name),
-    ['Necklaces', 'Earrings', 'Bangles']
-  )
-  assert.deepEqual(
-    collections.map((c) => c.name),
-    ['AD Sets', 'Festive Kundan', 'Anti-Tarnish Daily Wear']
-  )
-})
+test('All original 44 products plus 18 newly merged catalog items equal 62 total products', () => {
+  assert.equal(products.length, 62)
 
-test('All 18 products from products.json are imported as Coming Soon & New Arrivals with valid images', () => {
-  assert.equal(products.length, 18)
+  const originalPriced = products.filter((p) => p.id >= 1 && p.id <= 37)
+  const firstEarringsBatch = products.filter((p) => p.id >= 38 && p.id <= 44)
+  const newCatalogBatch = products.filter((p) => p.id >= 45 && p.id <= 62)
 
-  const necklaces = products.filter((p) => p.category === 'necklaces')
-  const earrings = products.filter((p) => p.category === 'earrings')
-  const bangles = products.filter((p) => p.category === 'bangles')
-  assert.equal(necklaces.length, 9)
-  assert.equal(earrings.length, 4)
-  assert.equal(bangles.length, 5)
+  assert.equal(originalPriced.length, 37)
+  assert.equal(firstEarringsBatch.length, 7)
+  assert.equal(newCatalogBatch.length, 18)
 
-  const adSets = products.filter((p) => p.collection === 'ad-sets')
-  const festiveKundan = products.filter((p) => p.collection === 'festive-kundan')
-  const antiTarnish = products.filter((p) => p.collection === 'anti-tarnish-daily-wear')
-  assert.equal(adSets.length, 4)
-  assert.equal(festiveKundan.length, 13)
-  assert.equal(antiTarnish.length, 1)
+  for (const item of originalPriced) {
+    assert.equal(isComingSoon(item), false)
+    assert.equal(typeof item.price, 'number')
+    assert.ok(item.price > 0)
+    assert.match(formatPrice(item.price), /^₹/)
+  }
 
-  for (const item of products) {
-    assert.match(item.id, /^zeyura-\d{2}$/)
-    assert.equal(item.isNew, true)
-    assert.equal(item.inStock, false)
-    assert.equal(item.comingSoon, true)
+  for (const item of [...firstEarringsBatch, ...newCatalogBatch]) {
+    assert.equal(isComingSoon(item), true)
     assert.equal(item.price, null)
     assert.equal(item.priceLabel, 'Coming Soon')
-    assert.equal(item.status, 'Coming Soon')
-    assert.equal(isComingSoon(item), true)
     assert.equal(formatPrice(item.price), 'Coming Soon')
-    assert.ok(item.name.length > 0)
-    assert.ok(item.description.length > 0)
+    assert.equal(item.isNew, true)
+    assert.throws(() => priceCart([{ productId: item.id, qty: 1 }]), /cannot be purchased online/)
+  }
+})
 
-    const diskPath = path.join(rootDir, 'public', item.image.replace(/^\//, ''))
-    assert.ok(existsSync(diskPath), `Missing image asset: ${diskPath}`)
+test('Every single product image exists on disk and categories/collections map cleanly', () => {
+  const categoryIds = categories.map((c) => c.id)
+  const collectionIds = collections.map((c) => c.id)
+
+  for (const item of products) {
+    assert.ok(categoryIds.includes(item.category), `Unknown category ${item.category} on ${item.slug}`)
+    assert.ok(collectionIds.includes(item.collection), `Unknown collection ${item.collection} on ${item.slug}`)
+
+    const list = Array.isArray(item.images) && item.images.length > 0 ? item.images : [item.image]
+    for (const imgPath of list) {
+      const diskPath = path.join(rootDir, 'public', imgPath.replace(/^\//, ''))
+      assert.ok(existsSync(diskPath), `Missing image asset: ${diskPath}`)
+    }
   }
 })

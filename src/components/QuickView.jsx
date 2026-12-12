@@ -11,8 +11,9 @@ export default function QuickView({ product, onClose }) {
   const [activeImage, setActiveImage] = useState(0)
   const wishlisted = isWishlisted(product.id)
   const comingSoon = isComingSoon(product)
-  const categoryName = product.categoryName || categories.find((c) => c.id === product.category)?.name
-  const collectionName = product.collectionName || collections.find((c) => c.id === product.collection)?.name
+  const categoryName = categories.find((c) => c.id === product.category)?.name
+  const collectionName =
+    product.collectionTag || collections.find((c) => c.id === product.collection)?.name
   const gallery =
     Array.isArray(product.images) && product.images.length > 0
       ? product.images
